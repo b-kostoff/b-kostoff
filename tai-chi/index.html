@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tai chi for beginners</title>
+<meta name="claude:search" content="A guided tai chi practice app for adult beginners. Every move has a looping animation with hand-path trails and a numbered strip of key positions. An animated ink figure in front of a red sun demonstrates each move while a breathing ring paces inhale and exhale, with optional spoken cues, a seated chair mode and a slower pace. Includes short programs, a move library with steps and common mistakes, basic principles, a weekly practice tracker and safety advice. Also known as a tai chi trainer, qigong coach or gentle exercise guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#151017);--ink:light-dark(#1d1a20,#f2ece6);--mut:light-dark(#5b535e,#bfb3ba);
+--tint:light-dark(#fcf2ed,#1f1722);--line:light-dark(#ecdcd4,#3a2d40);
+--sun:light-dark(#e2462c,#c9402a);--act:light-dark(#c2331c,#e2533a);--actink:light-dark(#fff,#1a0f0c);
+--deep:light-dark(#2a1c2e,#231727);--dink:#f6eee9;--dmut:#cdbcc6;
+--fig:light-dark(#1d1a20,#f3ece5);--edge:light-dark(#fde9df,#3b2440);
+--sky1:light-dark(#fff8f2,#1b1221);--sky2:light-dark(#ffdcc7,#3c2236);
+--m1:light-dark(#f2d4c5,#33223a);--m2:light-dark(#e3b8a5,#281a2e);--gd:light-dark(#cf9a84,#1d1424);
+--pine:light-dark(#b98471,#3f2a44);--sh:light-dark(rgba(80,30,15,.2),rgba(0,0,0,.45))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:700}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:21px}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--act);outline-offset:3px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;margin-bottom:clamp(16px,3vw,32px)}
+.brand{display:flex;gap:10px;align-items:center;font-weight:700;font-size:18px}
+.brand svg{width:30px;height:30px}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{text-decoration:none;padding:10px 12px;border-radius:999px;color:var(--mut);font-weight:500}
+nav a:hover{background:var(--tint);color:var(--ink)}
+.lede{color:var(--mut);max-width:62ch;margin-top:12px;font-size:18px}
+.player{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px);margin-top:clamp(20px,3vw,36px);align-items:stretch}
+@media(max-width:860px){.player{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;border-radius:22px;overflow:hidden;background:var(--sky2);min-height:420px}
+.stage svg{position:absolute;inset:0}
+@media(max-width:860px){.stage{min-height:0;aspect-ratio:10/7}}
+.stage svg{display:block;width:100%;height:100%}
+.chip{position:absolute;left:14px;top:14px;background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:500}
+.chip:empty{display:none}
+.panel{background:var(--tint);border-radius:22px;padding:clamp(18px,2.4vw,28px);display:flex;flex-direction:column;gap:16px}
+.pname{color:var(--mut);font-weight:500}
+.mname{font-size:clamp(28px,3vw,36px)}
+.pin{color:var(--mut);font-style:italic;margin-top:4px}
+.breath{display:flex;gap:18px;align-items:center}
+.ring{position:relative;flex:none;width:112px;height:112px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center}
+.ring i{position:absolute;inset:6px;border-radius:50%;background:var(--sun);opacity:.9;transform:scale(.7)}
+.ring b{position:relative;color:#fff;font-size:15px;text-align:center;line-height:1.15}
+.ring b span{display:block;font-size:26px}
+.cue{font-size:18px;line-height:1.5}
+.next{color:var(--mut);font-size:15px}
+.seg{display:flex;gap:4px;height:10px}
+.seg div{background:var(--line);border-radius:5px;overflow:hidden}
+.seg i{display:block;height:100%;background:var(--sun);width:0}
+.meta{display:flex;justify-content:space-between;gap:12px;color:var(--mut);font-size:15px;margin-top:-8px;flex-wrap:wrap}
+.ctl{display:flex;gap:10px;align-items:center}
+.ib{width:52px;height:52px;border-radius:50%;border:2px solid var(--line);background:var(--bg);display:grid;place-items:center;flex:none}
+.ib svg{width:22px;height:22px;fill:currentColor}
+.btn{min-height:52px;padding:0 26px;border-radius:999px;border:0;background:var(--act);color:var(--actink);font-weight:700;font-size:18px}
+.btn.big{flex:1}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px}
+@media(max-width:480px){.opts{grid-template-columns:minmax(0,1fr)}}
+.tog{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;font-size:16px}
+.tog input{width:22px;height:22px;accent-color:var(--act);flex:none;margin:0}
+.pace{display:flex;gap:4px;background:var(--bg);border-radius:999px;padding:4px;border:1px solid var(--line);align-self:start}
+.pace button{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:none;font-size:16px}
+.pace button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.prog{background:var(--deep);color:var(--dink)}
+.prog .lede{color:var(--dmut)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:clamp(14px,2vw,24px);margin-top:28px}
+.pc{background:rgba(255,255,255,.06);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.pc .min{font-size:44px;font-weight:700;line-height:1;color:#ff8a70}
+.pc .min small{font-size:18px;color:var(--dmut);font-weight:500;margin-left:6px}
+.pc p{color:var(--dmut)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.tags li{font-size:14px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.1)}
+.pc .btn{margin-top:auto;align-self:start;background:#e2533a;color:#1a0f0c}
+.moves{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:clamp(14px,2vw,24px);margin-top:28px}
+.mv{border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.mv .vw{position:relative;background:var(--sky1)}
+.mv .vw>svg{display:block;width:100%;height:260px}
+.cap{display:flex;gap:10px;align-items:flex-start;padding:10px 16px 12px;font-size:15px;line-height:1.4;min-height:66px;border-top:1px solid var(--line)}
+.cap b{flex:none;color:#fff;background:var(--act);border-radius:999px;padding:2px 10px;font-size:13px;margin-top:1px}
+.cap b.out{background:var(--ink);color:var(--bg)}
+.film{display:flex;gap:6px;padding:0 16px 14px;overflow-x:auto}
+.film figure{margin:0;flex:1 0 64px;text-align:center;font-size:13px;color:var(--mut)}
+.film svg{display:block;width:100%;height:84px;background:var(--bg);border-radius:10px;border:2px solid transparent}
+.film figure.on svg{border-color:var(--act)}
+.trail{fill:none;stroke:var(--act);stroke-width:2.2;stroke-dasharray:1 5;stroke-linecap:round;opacity:.75}
+.mv .in{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.mv .why{color:var(--mut)}
+.mv ol{margin:0;padding-left:22px}
+.mv li{margin:3px 0}
+.mv h4{margin:6px 0 0;font-size:16px}
+.mv .note{font-size:16px}
+.mv .btn{margin-top:auto;align-self:start;min-height:46px;font-size:16px;padding:0 20px}
+.basics{background:var(--tint)}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.prin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px;margin-top:24px}
+@media(max-width:560px){.prin{grid-template-columns:minmax(0,1fr)}}
+.prin h3{font-size:19px;margin-bottom:4px}
+.prin p{color:var(--mut);font-size:16px}
+.log{background:var(--bg);border-radius:20px;padding:24px;align-self:start}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin:14px 0 18px}
+.stats b{display:block;font-size:40px;line-height:1;color:var(--act)}
+.stats span{color:var(--mut);font-size:15px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:150px}
+.day{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:13px;color:var(--mut)}
+.day i{display:block;width:100%;max-width:34px;border-radius:6px 6px 3px 3px;background:var(--sun);min-height:4px}
+.day i.z{background:var(--line)}
+.day.today{color:var(--ink);font-weight:700}
+.empty{color:var(--mut);font-size:15px;margin-top:12px}
+.safe{background:var(--deep);color:var(--dink)}
+.safe .lede{color:var(--dmut)}
+.sl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 32px;margin-top:28px}
+.sl h3{font-size:19px;margin-bottom:4px;color:#ff8a70}
+.sl p{color:var(--dmut);font-size:16px}
+.em{margin-top:32px;padding:18px 22px;border-radius:16px;background:#c2331c;color:#fff;font-weight:500}
+footer{color:var(--mut);font-size:15px}
+.sun{fill:var(--sun)}
+.lg,.ar,.nk,.ft{fill:none;stroke:var(--fig);stroke-linecap:round;stroke-linejoin:round}
+.lg{stroke-width:12}.ar{stroke-width:9}.nk{stroke-width:9}.ft{stroke-width:7}
+.ae{fill:none;stroke:var(--edge);stroke-width:14;stroke-linecap:round;stroke-linejoin:round}
+.bd,.hd,.hn{fill:var(--fig)}
+.bd{stroke:var(--fig);stroke-width:8;stroke-linejoin:round}
+.ch{fill:none;stroke:var(--pine);stroke-width:6;stroke-linecap:round}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<section class="band" id="practice">
+<div class="wrap">
+<div class="top">
+<div class="brand"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="var(--sun)"/><path d="M15 1a14 14 0 0 1 0 28a7 7 0 0 1 0-14a7 7 0 0 0 0-14z" fill="var(--fig)"/><circle cx="15" cy="8" r="2.2" fill="var(--sun)"/><circle cx="15" cy="22" r="2.2" fill="var(--fig)"/></svg>Slow Water Tai Chi</div>
+<nav aria-label="Sections"><a href="#programs">Programs</a><a href="#moves">Moves</a><a href="#basics">Basics</a><a href="#safety">Safety</a></nav>
+</div>
+<h1>Tai chi for beginners</h1>
+<p class="lede">Copy the figure like a mirror and breathe with the red circle. Move more slowly than feels natural: that slowness is the practice.</p>
+<div class="player">
+<div class="stage">
+<svg viewBox="0 0 400 280" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Animated figure demonstrating the current tai chi move">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient></defs>
+<rect x="-100" y="-20" width="600" height="320" fill="url(#sky)"/>
+<circle class="sun" cx="200" cy="118" r="74"/>
+<path d="M-100 205Q-20 150 50 178T170 160T290 172T400 150T520 170V300H-100Z" fill="var(--m1)"/>
+<path d="M-100 232Q0 196 90 222T260 210T420 218T520 214V300H-100Z" fill="var(--m2)"/>
+<g fill="var(--pine)"><path d="M346 252V176" stroke="var(--pine)" stroke-width="5"/><ellipse cx="338" cy="184" rx="34" ry="9"/><ellipse cx="352" cy="200" rx="28" ry="8"/><ellipse cx="334" cy="214" rx="24" ry="7"/><ellipse cx="350" cy="170" rx="20" ry="7"/></g>
+<rect x="-100" y="252" width="600" height="60" fill="var(--gd)"/>
+<ellipse cx="200" cy="254" rx="54" ry="5" fill="var(--sh)"/>
+<g id="fig" transform="translate(100 8)"></g>
+</svg>
+<div class="chip" id="chip"></div>
+</div>
+<div class="panel" aria-live="polite">
+<p class="pname" id="pname"></p>
+<div><h2 class="mname" id="mname">Get ready</h2><p class="pin" id="mpin"></p></div>
+<div class="breath"><div class="ring" aria-hidden="true" title="Breathe in as the circle grows, out as it shrinks"><i id="orb"></i><b id="blabel"></b></div><p class="cue" id="cue"></p></div>
+<p class="next" id="next"></p>
+<div class="seg" id="seg"></div>
+<div class="meta"><span id="where"></span><span id="time"></span></div>
+<div class="ctl">
+<button class="ib" id="prev" aria-label="Back to previous move"><svg viewBox="0 0 24 24"><path d="M6 5h2.5v14H6zM20 5v14L9.5 12z"/></svg></button>
+<button class="btn big" id="play">Start</button>
+<button class="ib" id="skip" aria-label="Skip to next move"><svg viewBox="0 0 24 24"><path d="M15.5 5H18v14h-2.5zM4 5l10.5 7L4 19z"/></svg></button>
+</div>
+<div class="pace" role="group" aria-label="Pace"><button id="pn" aria-pressed="true">Normal pace</button><button id="ps" aria-pressed="false">Slower</button></div>
+<div class="opts">
+<label class="tog"><input type="checkbox" id="chair"> Seated in a chair</label>
+<label class="tog"><input type="checkbox" id="voice"> Read cues aloud</label>
+<label class="tog"><input type="checkbox" id="chime"> Soft chime on each breath</label>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band prog" id="programs">
+<div class="wrap">
+<h2>Pick a short program</h2>
+<p class="lede">Start with First steps for a week or two. When the moves feel familiar, try the Daily flow. Times change with the pace you choose above.</p>
+<div class="cards" id="cards"></div>
+</div>
+</section>
+
+<section class="band" id="moves">
+<div class="wrap">
+<h2>Eight beginner moves</h2>
+<p class="lede">Each one comes from the traditional Yang-style forms, simplified for first-timers. Practise any of them on its own.</p>
+<div class="moves" id="mvs"></div>
+</div>
+</section>
+
+<section class="band basics" id="basics">
+<div class="wrap two">
+<div>
+<h2>Six habits that make it tai chi</h2>
+<p class="lede">The shapes matter less than how you move between them.</p>
+<div class="prin" id="prin"></div>
+</div>
+<div class="log">
+<h3>Your practice</h3>
+<div class="stats"><div><b id="wk">0</b><span>minutes this week</span></div><div><b id="str">0</b><span>day streak</span></div><div><b id="dys">0</b><span>days practised</span></div></div>
+<div class="week" id="week"></div>
+<p class="empty" id="lmsg"></p>
+</div>
+</div>
+</section>
+
+<section class="band safe" id="safety">
+<div class="wrap">
+<h2>Practise safely</h2>
+<p class="lede">Tai chi is low-impact, and research links regular practice with better balance and fewer falls in older adults. It still asks something of your joints and balance, so start gently.</p>
+<div class="sl" id="sl"></div>
+<p class="em">If you feel chest pain, faintness or sudden severe shortness of breath, stop and call your local emergency number (911 in the US and Canada, 999 in the UK, 112 in the EU).</p>
+</div>
+</section>
+
+<footer class="band"><div class="wrap">This is a practice guide, not medical advice. A local class, often run by community centres and senior programs, can correct your posture in ways an app can't. Your practice log stays in this browser only.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SH=17,HP=10,UA=31,FA=31,TH=51,SN=51;
+
+const PZ={
+stand:{},
+bIn:{h:[100,146],l:[91,126],r:[109,126]},
+bOut:{h:[100,152],l:[93,132],r:[107,132]},
+tL:{h:[97,150],lean:-2,l:[62,136],r:[92,130]},
+tR:{h:[103,150],lean:2,l:[108,130],r:[138,136]},
+cIn:{lf:[82,245],rf:[118,245],h:[100,148],l:[60,100],r:[140,100]},
+cOut:{lf:[82,245],rf:[118,245],h:[100,158],l:[76,140],r:[124,140]},
+wL:{lf:[80,245],rf:[120,245],h:[93,155],lean:-2,l:[66,78],r:[100,142]},
+wR:{lf:[80,245],rf:[120,245],h:[107,155],lean:2,l:[100,142],r:[134,78]},
+mgL:{lf:[90,245],rf:[116,245],h:[104,152],r:[114,106],l:[110,140]},
+moL:{lf:[72,245],rf:[120,245],h:[94,156],lean:-2,l:[48,84],r:[128,150]},
+mgR:{lf:[84,245],rf:[110,245],h:[96,152],l:[86,106],r:[90,140]},
+moR:{lf:[80,245],rf:[128,245],h:[106,156],lean:2,r:[152,84],l:[72,150]},
+bgL:{lf:[88,245],rf:[114,245],h:[102,152],r:[126,80],l:[104,112]},
+bpL:{lf:[74,245],rf:[120,245],h:[95,156],lean:-1,l:[66,152],r:[104,104],re:[124,122]},
+bgR:{lf:[86,245],rf:[112,245],h:[98,152],l:[74,80],r:[96,112]},
+bpR:{lf:[80,245],rf:[126,245],h:[105,156],lean:1,r:[134,152],l:[96,104],le:[76,122]},
+rR:{lf:[94,245],h:[97,150],lean:-1,rf:[114,212],rk:[117,182],r:[122,68],l:[74,150]},
+rL:{rf:[106,245],h:[103,150],lean:1,lf:[86,212],lk:[83,182],l:[78,68],r:[126,150]},
+rD:{h:[100,152],l:[78,148],r:[122,148]},
+xIn:{lf:[86,245],rf:[114,245],h:[100,149],l:[54,112],r:[146,112]},
+xOut:{lf:[90,245],rf:[110,245],h:[100,147],l:[80,142],r:[120,142]}
+};
+
+const M={
+breath:{n:'Standing breath',z:'Wuji standing',k:'bIn',
+ why:'Settles the body and teaches the slow, low breathing that every other move rides on.',
+ s:['Stand with feet hip-width apart, toes forward, knees softly bent.','Rest both hands on your lower belly.','Breathe in through your nose and feel the belly widen under your hands.','Breathe out slowly, letting the shoulders and knees soften a little more.'],
+ w:'Lifting the shoulders on the in-breath. Keep them heavy; the movement is in the belly.',
+ c:'Sit near the front of the chair, feet flat, back away from the backrest.',
+ f:[['bIn','in','Breathe in slowly through your nose. Feel your belly fill under your hands.'],['bOut','out','Breathe out gently. Soften your knees and let your shoulders drop.']]},
+waist:{n:'Loose waist turns',z:'Zhuan yao',k:'tL',
+ why:'Warms the spine and hips. The waist leads; the arms follow like empty sleeves.',
+ s:['Stand with feet a little wider than your hips, knees soft.','Turn your waist gently to the left; let the arms swing and tap the body.','Turn to the right the same way.','Keep both feet flat. The knees stay facing forward.'],
+ w:'Swinging from the arms or twisting the knees. Turn from the hips, and keep the turn small.',
+ c:'Same turn from the waist while seated, with hands swinging loosely at your sides.',
+ f:[['tL','in','Turn your waist to the left. Let your arms swing loosely behind the turn.'],['tR','out','Turn to the right. Keep your knees soft and your feet flat.']]},
+commence:{n:'Commencing form',z:'Qi shi',k:'cIn',
+ why:'The opening of every tai chi form: arms float up, then the body sinks as they fall.',
+ s:['Step out so your feet are shoulder-width apart.','Breathing in, let your arms float up in front to shoulder height, wrists relaxed.','Breathing out, bend your knees slightly and press the palms down to waist height.','Repeat slowly, as if your hands rise and sink through water.'],
+ w:'Locking the elbows or raising the arms above the shoulders. Keep a soft curve in the arms.',
+ c:'Arms float up and press down exactly the same; sit tall instead of bending the knees.',
+ f:[['cIn','in','Breathe in. Let your arms float up to shoulder height, wrists soft, as if rising through water.'],['cOut','out','Breathe out. Bend your knees a little and press your palms down to your waist.']]},
+clouds:{n:'Wave hands like clouds',z:'Yun shou',k:'wL',
+ why:'Trains smooth weight shifts from side to side, the heart of tai chi balance.',
+ s:['Stand in a wide, comfortable stance with knees bent a little.','Shift your weight to the left. Your left hand rises to face height, palm facing you; the right hand drifts low.','Shift to the right as the hands trade places.','Let your eyes follow the upper hand.'],
+ w:'Moving the arms without shifting the weight. The body moves first, the hands are carried.',
+ c:'Keep both feet planted and let the upper body sway gently from side to side.',
+ f:[['wL','in','Shift your weight to the left. Left hand floats up to face height, right hand drifts low.'],['wR','out','Shift to the right. The hands trade places, slow as passing clouds.']]},
+mane:{n:"Part the wild horse's mane",z:'Ye ma fen zong',k:'moL',
+ why:'Teaches stepping into a bow stance while the arms open in a long diagonal.',
+ s:['Hold an imaginary ball at your right side, right hand on top.','Step out to the left, heel first, then bend the left knee.','As your weight moves forward, the left hand opens up and out, the right hand presses down by the hip.','Gather the ball on the other side and repeat to the right.'],
+ w:'Letting the front knee pass the toes, or stepping on a straight line like a tightrope. Keep feet hip-width apart sideways.',
+ c:'Keep the feet still and do only the arm movements, turning slightly from the waist.',
+ f:[['mgL','in','Breathe in. Hold a ball at your right side, right hand on top. Step out to the left with your heel.'],['moL','out','Breathe out. Bend your left knee and open your arms: left hand up and out, right hand down by your hip.'],['mgR','in','Breathe in. Shift back and hold the ball on your left side, left hand on top.'],['moR','out','Breathe out. Step and open to the right: right hand up and out, left hand down.']]},
+brush:{n:'Brush knee and push',z:'Lou xi ao bu',k:'bpL',
+ why:'Coordinates a forward step with a gentle push and builds leg strength.',
+ s:['Lift your right hand beside your ear, left hand in front of your chest.','Step out to the left, heel first.','As you shift forward, the left hand brushes past the left knee and the right palm pushes gently forward.','Settle back and repeat on the other side.'],
+ w:'Pushing with the shoulder or leaning forward. The push comes from the legs; the back stays upright.',
+ c:'Seated, brush the hand past the knee and push forward with the other palm, without stepping.',
+ f:[['bgL','in','Breathe in. Lift your right hand beside your ear; left hand in front of your chest.'],['bpL','out','Breathe out. Step left into a bow stance. Left hand brushes past the knee, right palm pushes gently forward.'],['bgR','in','Breathe in. Settle back. Left hand rises by your ear, right hand comes to your chest.'],['bpR','out','Breathe out. Step right. The right hand brushes past the knee as the left palm pushes forward.']]},
+rooster:{n:'Golden rooster',z:'Jin ji du li',k:'rR',
+ why:'Gentle balance training. Beginners keep the toes of the lifted foot on the floor.',
+ s:['Stand close to a chair or wall you can touch.','Shift your weight fully onto the left leg.','Raise the right knee a little, and the right hand to face height. Or simply rest the right toes on the floor.','Lower slowly and change sides.'],
+ w:'Lifting the knee high or holding your breath. A heel lift is enough to start.',
+ c:'Seated, lift one heel and the same-side hand, then lower and swap.',
+ f:[['rR','in','Breathe in. Weight on your left leg. Lift your right knee a little and raise your right hand, or just touch the toes down.'],['rD','out','Breathe out. Lower the foot and hand together. Feel both feet on the floor.'],['rL','in','Breathe in. Weight on your right leg. Lift your left knee and left hand.'],['rD','out','Breathe out and lower. Rest a hand on a chair if you need to.']]},
+close:{n:'Closing form',z:'Shou shi',k:'xIn',
+ why:'Gathers the practice: the arms open wide, then settle as you stand tall.',
+ s:['Breathing in, let the arms open out to the sides and float up a little.','Breathing out, draw the feet together and let the palms settle down beside you.','Stand quietly for a few breaths before moving on with your day.'],
+ w:'Rushing the ending. The last few breaths are where you notice how you feel.',
+ c:'Same arm movements while seated, finishing with hands resting on the thighs.',
+ f:[['xIn','in','Breathe in. Let your arms open wide and float up.'],['xOut','out','Breathe out. Bring your feet together and let your palms settle down. Stand quietly.']]}
+};
+
+const PR=[
+{id:'first',n:'First steps',d:'For your first week or two. Breathing, two simple moves and a calm close.',it:[['breath',4],['waist',6],['commence',5],['clouds',6],['close',3]]},
+{id:'daily',n:'Daily flow',d:'Seven moves linked in one slow sequence, including some balance work.',it:[['breath',3],['waist',6],['commence',4],['clouds',6],['mane',3],['brush',3],['rooster',2],['clouds',4],['close',3]]},
+{id:'seated',n:'Seated practice',d:'The upper-body flow from a sturdy chair. Good for tired days, sore knees or uncertain balance.',chair:1,it:[['breath',4],['waist',6],['commence',5],['clouds',6],['mane',3],['brush',3],['close',3]]}
+];
+const ONE={breath:5,waist:6,commence:6,clouds:8,mane:4,brush:4,rooster:3,close:4};
+
+const PRIN=[
+['Stand like a tree','Feet hip-width, toes forward, knees soft and never locked. Imagine a thread lifting the crown of your head.'],
+['Breathe low and slow','In through the nose, belly widening; out softly. Never hold your breath to finish a move.'],
+['Shift, then step','Move your weight fully onto one leg before the other foot lifts. Place the heel first, as if stepping onto thin ice.'],
+['Use about 70%','Bend less and reach less than you could. Nothing should strain or hurt.'],
+['Waist leads, arms follow','Turns come from the hips; the arms are carried along, with elbows sinking toward the floor.'],
+['Knees follow the toes','A bent knee points the same way as its foot and stays behind the toes.']
+];
+const SAFE=[
+['Check with your doctor first','Especially with heart or blood pressure problems, joint replacements, osteoporosis, dizziness, recent surgery or pregnancy.'],
+['Set up a safe space','A non-slip floor, flat shoes or bare feet, and a sturdy chair or counter within reach for balance.'],
+['Stop if something feels wrong','Sit down if you feel pain, dizziness or unusual breathlessness. Mild muscle tiredness the next day is normal.'],
+['Protect your knees','Keep them soft and behind your toes. Never twist on a bent knee; turn from the hips and let the foot pivot.'],
+['Little and often','Five to fifteen minutes on most days does more than one long session a week.'],
+['Use the seated mode freely','Every move here has a chair version. It is real tai chi, not a lesser option.']
+];
+
+/* figure geometry */
+const IK=(A,C,a,b,o)=>{const dx=C[0]-A[0],dy=C[1]-A[1],d=Math.hypot(dx,dy)||.01;
+ if(d>=a+b-.5)return[[A[0]+dx/2,A[1]+dy/2],C];
+ const ux=dx/d,uy=dy/d,x=(a*a-b*b+d*d)/(2*d),h=Math.sqrt(Math.max(0,a*a-x*x)),px=A[0]+ux*x,py=A[1]+uy*x;
+ const c1=[px-uy*h,py+ux*h],c2=[px+uy*h,py-ux*h],sc=q=>(q[0]-A[0])*o+(q[1]-A[1])*.35;
+ return[sc(c1)>=sc(c2)?c1:c2,C]};
+function resolve(p,chair){
+ const h=[...(p.h||[100,147])],ln=p.lean||0;let dy=0;
+ if(chair){dy=172-h[1];h[1]=172;h[0]=100+(h[0]-100)*.4}
+ const s=q=>[q[0],q[1]+dy];
+ const n=[h[0]+ln,h[1]-64],hd=[n[0]+ln*.5,n[1]-21],sL=[n[0]-SH,n[1]+4],sR=[n[0]+SH,n[1]+4];
+ const l=s(p.l||[78,146]),r=s(p.r||[122,146]);
+ const [eL,hL]=p.le?[s(p.le),l]:IK(sL,l,UA,FA,-1);
+ const [eR,hR]=p.re?[s(p.re),r]:IK(sR,r,UA,FA,1);
+ const jL=[h[0]-HP,h[1]],jR=[h[0]+HP,h[1]];let kL,fL,kR,fR;
+ if(chair){kL=[80,184];fL=[80,245];kR=[120,184];fR=[120,245]}
+ else{fL=p.lf||[88,245];fR=p.rf||[112,245];[kL,fL]=p.lk?[p.lk,fL]:IK(jL,fL,TH,SN,-1);[kR,fR]=p.rk?[p.rk,fR]:IK(jR,fR,TH,SN,1)}
+ return{hd,n,sL,sR,eL,hL,eR,hR,jL,jR,kL,fL,kR,fR};
+}
+const lerp=(a,b,u)=>{const o={};for(const k in a)o[k]=[a[k][0]+(b[k][0]-a[k][0])*u,a[k][1]+(b[k][1]-a[k][1])*u];return o};
+const ease=u=>u<.5?2*u*u:1-((-2*u+2)**2)/2;
+const P=a=>a[0].toFixed(1)+' '+a[1].toFixed(1);
+function fig(J,chair){
+ const arms=`M${P(J.sL)}L${P(J.eL)}L${P(J.hL)}M${P(J.sR)}L${P(J.eR)}L${P(J.hR)}`;
+ return (chair?'<path class="ch" d="M64 176h72M70 178v67M130 178v67M64 140v36"/>':'')+
+ `<path class="lg" d="M${P(J.jL)}L${P(J.kL)}L${P(J.fL)}M${P(J.jR)}L${P(J.kR)}L${P(J.fR)}"/>`+
+ `<path class="ft" d="M${P(J.fL)}l-9 0M${P(J.fR)}l9 0"/>`+
+ `<path class="bd" d="M${P(J.sL)}L${P(J.sR)}L${P([J.jR[0]+4,J.jR[1]+6])}L${P([J.jL[0]-4,J.jL[1]+6])}Z"/>`+
+ `<path class="nk" d="M${P(J.n)}L${P(J.hd)}"/><circle class="hd" cx="${J.hd[0].toFixed(1)}" cy="${J.hd[1].toFixed(1)}" r="13"/>`+
+ `<path class="ae" d="${arms}"/><path class="ar" d="${arms}"/>`+
+ `<circle class="hn" cx="${J.hL[0].toFixed(1)}" cy="${J.hL[1].toFixed(1)}" r="4.6"/><circle class="hn" cx="${J.hR[0].toFixed(1)}" cy="${J.hR[1].toFixed(1)}" r="4.6"/>`;
+}
+
+/* state and timeline */
+const PACE={n:[4,5,6],s:[5,7,7]};
+let st={src:'p:first',t:0,playing:false,chair:false,pace:'n',voice:false,chime:false};
+let prog,T=[],SEG=[],total=0,cur=-1,dirty=true,last=0,ac;
+const getProg=src=>{const [k,id]=src.split(':');if(k==='m'&&M[id])return{n:M[id].n+' on its own',it:[[id,ONE[id]]]};return PR.find(p=>p.id===id)||PR[0]};
+const durOf=(p,pace)=>{const [i,o,r]=PACE[pace];let t=r;for(const [id,n] of p.it)for(const f of M[id].f)t+=(f[1]==='in'?i:o)*n;return t};
+function build(){
+ prog=getProg(st.src);const [I,O,R]=PACE[st.pace];T=[];SEG=[];let t=0;
+ T.push({mi:-1,J:resolve(PZ.stand,st.chair),b:'rest',c:st.chair?'Sit near the front of a sturdy chair, feet flat, back tall. Copy the figure like a mirror.':'Stand with your feet hip-width apart, knees soft, arms relaxed. Copy the figure like a mirror.',d:R,t0:0});t=R;
+ prog.it.forEach(([id,n],mi)=>{const mv=M[id],s0=t;
+  for(let r=0;r<n;r++)mv.f.forEach((f,fi)=>{const d=f[1]==='in'?I:O;T.push({mi,id,r,n,fi,J:resolve(PZ[f[0]],st.chair),b:f[1],c:f[2],d,t0:t});t+=d});
+  SEG.push({id,t0:s0,d:t-s0})});
+ total=t;
+ $('seg').innerHTML=SEG.map(s=>`<div style="flex:${s.d}" title="${M[s.id].n}"><i></i></div>`).join('');
+ $('pname').textContent=prog.n+' · about '+Math.round(total/60)+' min';
+ cur=-1;dirty=true;
+}
+const idx=t=>{for(let i=T.length-1;i>=0;i--)if(t>=T[i].t0)return i;return 0};
+const fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function say(s){if(!st.voice)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.rate=.88;speechSynthesis.speak(u)}catch(e){}}
+function chime(b){if(!st.chime||!ac)return;try{const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=b==='in'?528:396;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.1,t+.06);g.gain.exponentialRampToValueAtTime(.0001,t+1.8);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+1.9)}catch(e){}}
+
+function render(){
+ const done=st.t>=total&&total>0,i=done?T.length-1:idx(st.t),f=T[i],u=Math.min(1,(st.t-f.t0)/f.d);
+ const prev=i?T[i-1].J:T[0].J,e=RM?1:ease(u);
+ $('fig').innerHTML=fig(lerp(prev,f.J,e),st.chair);
+ if(i!==cur){
+  const first=f.mi>=0&&f.r===0;
+  if(cur!==-1&&st.playing){chime(f.b);if(f.mi<0||first)say((f.fi===0&&f.mi>=0?M[f.id].n+'. ':'')+f.c)}
+  cur=i;
+  $('mname').textContent=f.mi<0?'Get ready':M[f.id].n;
+  $('mpin').textContent=f.mi<0?'':M[f.id].z;
+  $('chip').textContent=f.mi<0?'':'Round '+(f.r+1)+' of '+f.n;
+  const nx=SEG[f.mi+1];$('next').textContent=nx?'Up next: '+M[nx.id].n:'Last move';
+  $('where').textContent=f.mi<0?SEG.length+' moves':'Move '+(f.mi+1)+' of '+SEG.length;
+ }
+ $('cue').textContent=done?'Session complete. Stand or sit quietly for a moment and notice how you feel.':f.c;
+ const sc=f.b==='in'?.55+.45*e:f.b==='out'?1-.45*e:.7;
+ $('orb').style.transform='scale('+(RM?(f.b==='in'?1:.75):sc).toFixed(3)+')';
+ $('blabel').innerHTML=done?'Well<br>done':(f.b==='in'?'In':f.b==='out'?'Out':'Ready')+'<span>'+Math.max(1,Math.ceil(f.d-(st.t-f.t0)))+'</span>';
+ [...$('seg').children].forEach((d,k)=>{const s=SEG[k];d.firstChild.style.width=Math.max(0,Math.min(1,(st.t-s.t0)/s.d))*100+'%'});
+ $('time').textContent=fmt(st.t)+' of '+fmt(total);
+ $('play').textContent=done?'Start again':st.playing?'Pause':st.t>0?'Resume':'Start';
+}
+function tick(now){
+ const dt=Math.min(.25,(now-last)/1000);last=now;
+ if(st.playing){st.t+=dt;addLog(dt);if(st.t>=total){st.t=total;st.playing=false;saveLog();say('Session complete. Well done.')}dirty=true}
+ if(dirty){render();dirty=false}
+ anim(now);
+ requestAnimationFrame(tick);
+}
+function seek(t){st.t=Math.max(0,Math.min(total,t));cur=-1;dirty=true;try{speechSynthesis.cancel()}catch(e){}}
+function play(){
+ if(st.t>=total)seek(0);st.playing=!st.playing;
+ if(!st.playing)saveLog();
+ if(st.playing){if(st.chime)initAudio();if(st.t===0||cur===0){cur=-1;const f=T[idx(st.t)];say(f.c)}}
+ dirty=true;
+}
+function initAudio(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}}
+function rebuildKeep(){const i=idx(st.t),fr=T[i]?(st.t-T[i].t0)/T[i].d:0;build();const f=T[Math.min(i,T.length-1)];st.t=f.t0+fr*f.d;dirty=true}
+function load(src,chair){st.src=src;st.playing=false;if(chair!==undefined){st.chair=!!chair;$('chair').checked=st.chair}build();seek(0);document.getElementById('practice').scrollIntoView({behavior:RM?'auto':'smooth'})}
+
+/* log */
+const LK='taichi-log-v1';let log={},acc=0;
+try{log=JSON.parse(localStorage.getItem(LK))||{}}catch(e){log={}}
+const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function addLog(dt){const k=dk(new Date());log[k]=(log[k]||0)+dt;acc+=dt;if(acc>=10){acc=0;saveLog()}}
+function saveLog(){try{localStorage.setItem(LK,JSON.stringify(log))}catch(e){}week()}
+function week(){
+ const today=new Date(),days=[];
+ for(let i=6;i>=0;i--){const d=new Date(today);d.setDate(d.getDate()-i);days.push({d,m:(log[dk(d)]||0)/60,t:i===0})}
+ const mx=Math.max(15,...days.map(x=>x.m));
+ $('week').innerHTML=days.map(x=>`<div class="day${x.t?' today':''}">${x.m>=1?Math.round(x.m):''}<i class="${x.m<.5?'z':''}" style="height:${Math.max(4,x.m/mx*100)}px"></i>${x.d.toLocaleDateString(undefined,{weekday:'short'})}</div>`).join('');
+ $('wk').textContent=Math.round(days.reduce((a,x)=>a+x.m,0));
+ let s=0;const d=new Date(today);if(!((log[dk(d)]||0)>=60))d.setDate(d.getDate()-1);
+ while((log[dk(d)]||0)>=60){s++;d.setDate(d.getDate()-1)}
+ $('str').textContent=s;
+ const n=Object.values(log).filter(v=>v>=60).length;$('dys').textContent=n;
+ $('lmsg').textContent=n?'Saved in this browser only. A minute or more of practice counts as a day.':'Your sessions will appear here. A minute or more of practice counts as a day.';
+}
+
+/* static sections */
+function cards(){
+ $('cards').innerHTML=PR.map(p=>`<div class="pc"><h3>${p.n}</h3><div class="min">${Math.round(durOf(p,st.pace)/60)}<small>min</small></div><p>${p.d}</p><ul class="tags">${p.it.filter((x,i,a)=>a.findIndex(y=>y[0]===x[0])===i).map(x=>`<li>${M[x[0]].n}</li>`).join('')}</ul><button class="btn" data-p="${p.id}">Start ${p.n.toLowerCase()}</button></div>`).join('');
+}
+const LOOP={in:3.2,out:3.8};
+const AN=Object.fromEntries(Object.entries(M).map(([id,m])=>{
+ const fr=m.f.map(f=>({J:resolve(PZ[f[0]],false),b:f[1],c:f[2],d:LOOP[f[1]]}));let t=0;fr.forEach(f=>{f.t0=t;t+=f.d});
+ const pts={hL:[],hR:[]};fr.forEach((f,i)=>{const pv=fr[(i+fr.length-1)%fr.length].J;for(let k=0;k<=16;k++){const J=lerp(pv,f.J,ease(k/16));pts.hL.push(P(J.hL));pts.hR.push(P(J.hR))}});
+ return[id,{fr,L:t,cur:-1,vis:true,tr:'M'+pts.hL.join('L')+'M'+pts.hR.join('L')}]}));
+const mini=(J,w)=>`<svg viewBox="${w?'0 18 200 236':'20 30 160 225'}" aria-hidden="true"><circle class="sun" cx="100" cy="112" r="60"/><rect x="0" y="252" width="200" height="10" fill="var(--gd)"/><g>${fig(J,false)}</g></svg>`;
+$('mvs').innerHTML=Object.entries(M).map(([id,m])=>`<article class="mv"><div class="vw"><svg viewBox="0 18 200 236" role="img" aria-label="Animation of ${m.n}"><circle class="sun" cx="100" cy="112" r="60"/><rect x="0" y="252" width="200" height="10" fill="var(--gd)"/><path class="trail" d="${AN[id].tr}"/><g id="mf-${id}">${fig(AN[id].fr[0].J,false)}</g></svg></div><p class="cap" id="mc-${id}"></p><div class="film" id="ms-${id}">${AN[id].fr.map((f,i)=>`<figure>${mini(f.J)}<figcaption>${i+1} · ${f.b==='in'?'in':'out'}</figcaption></figure>`).join('')}</div><div class="in"><h3>${m.n}</h3><p class="pin">${m.z}</p><p class="why">${m.why}</p><ol>${m.s.map(x=>`<li>${x}</li>`).join('')}</ol><h4>Watch for</h4><p class="note">${m.w}</p><h4>In a chair</h4><p class="note">${m.c}</p><button class="btn" data-m="${id}">Practise this move</button></div></article>`).join('');
+function anim(now){
+ const T0=now/1000;
+ for(const id in AN){const a=AN[id];if(!a.vis&&a.cur!==-1)continue;
+  const tt=RM?a.fr[0].t0+.001+0*T0:T0%a.L;let i=a.fr.length-1;while(i>0&&tt<a.fr[i].t0)i--;
+  const f=a.fr[i],pv=a.fr[(i+a.fr.length-1)%a.fr.length].J,u=Math.min(1,(tt-f.t0)/f.d);
+  if(!RM||a.cur===-1)$('mf-'+id).innerHTML=fig(lerp(pv,f.J,RM?1:ease(u)),false);
+  if(i!==a.cur){a.cur=i;const c=$('mc-'+id);c.innerHTML=`<b class="${f.b}">${f.b==='in'?'Breathe in':'Breathe out'}</b><span></span>`;c.lastChild.textContent=f.c;[...$('ms-'+id).children].forEach((x,k)=>x.classList.toggle('on',k===i))}
+ }
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{AN[e.target.dataset.a].vis=e.isIntersecting}));
+document.querySelectorAll('.mv .vw').forEach(v=>{v.dataset.a=v.querySelector('g').id.slice(3);io.observe(v)});
+$('prin').innerHTML=PRIN.map(x=>`<div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('');
+$('sl').innerHTML=SAFE.map(x=>`<div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('');
+
+/* events */
+$('play').addEventListener('click',play);
+$('prev').addEventListener('click',()=>{const f=T[idx(st.t)];if(f.mi<0)return seek(0);const s=SEG[f.mi];seek(st.t-s.t0>3||f.mi===0?s.t0:SEG[f.mi-1].t0)});
+$('skip').addEventListener('click',()=>{const f=T[idx(st.t)],n=SEG[f.mi+1];seek(n?n.t0:total)});
+const setPace=p=>{st.pace=p;$('pn').setAttribute('aria-pressed',p==='n');$('ps').setAttribute('aria-pressed',p==='s');rebuildKeep();cards()};
+$('pn').addEventListener('click',()=>setPace('n'));$('ps').addEventListener('click',()=>setPace('s'));
+$('chair').addEventListener('change',e=>{st.chair=e.target.checked;rebuildKeep()});
+$('voice').addEventListener('change',e=>{st.voice=e.target.checked;if(st.voice)say('Cues will be read aloud.');else try{speechSynthesis.cancel()}catch(x){}});
+$('chime').addEventListener('change',e=>{st.chime=e.target.checked;if(st.chime){initAudio();chime('in')}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-p],[data-m]');if(!b)return;if(b.dataset.p){const p=PR.find(x=>x.id===b.dataset.p);load('p:'+p.id,!!p.chair)}else load('m:'+b.dataset.m)});
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&(e.target===document.body)){e.preventDefault();play()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveLog()});
+
+window.claude?.hot?.snapshot?.(()=>({src:st.src,t:st.t,chair:st.chair,pace:st.pace}));
+const start=d=>{
+ if(d&&d.src){st.src=d.src;st.chair=!!d.chair;st.pace=d.pace==='s'?'s':'n'}
+ $('chair').checked=st.chair;$('pn').setAttribute('aria-pressed',st.pace==='n');$('ps').setAttribute('aria-pressed',st.pace==='s');
+ build();st.t=Math.min(total,+(d&&d.t)||0);cards();week();
+ requestAnimationFrame(n=>{last=n;tick(n)});
+};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

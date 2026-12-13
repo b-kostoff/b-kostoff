@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tai chi for beginners</title>
-<meta name="claude:search" content="A guided tai chi practice app for adult beginners. Every move has a looping animation with hand-path trails and a numbered strip of key positions. An animated ink figure in front of a red sun demonstrates each move while a breathing ring paces inhale and exhale, with optional spoken cues, a seated chair mode and a slower pace. Includes short programs, a move library with steps and common mistakes, basic principles, a weekly practice tracker and safety advice. Also known as a tai chi trainer, qigong coach or gentle exercise guide.">
+<meta name="claude:search" content="A guided tai chi practice app for adult beginners. Every move has a looping animation with hand-path trails and a numbered strip of key positions. An animated person in a white tai chi uniform in front of a red sun demonstrates each move while a breathing ring paces inhale and exhale, with optional spoken cues, a seated chair mode and a slower pace. Includes short programs, a move library with steps and common mistakes, basic principles, a weekly practice tracker and safety advice. Also known as a tai chi trainer, qigong coach or gentle exercise guide.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
@@ -17,7 +17,7 @@
 --fig:light-dark(#1d1a20,#f3ece5);--edge:light-dark(#fde9df,#3b2440);
 --sky1:light-dark(#fff8f2,#1b1221);--sky2:light-dark(#ffdcc7,#3c2236);
 --m1:light-dark(#f2d4c5,#33223a);--m2:light-dark(#e3b8a5,#281a2e);--gd:light-dark(#cf9a84,#1d1424);
---pine:light-dark(#b98471,#3f2a44);--sh:light-dark(rgba(80,30,15,.2),rgba(0,0,0,.45))}
+--olc:light-dark(#2b2328,#140d13);--skin:light-dark(#e3b28e,#d6a581);--hair:#272024;--sash:#7a2c3c;--c1:light-dark(#fffdfa,#ece6df);--c2:light-dark(#e4d9cf,#bdb1a8);--p1:light-dark(#f3eee8,#ddd6ce);--p2:light-dark(#d8ccc1,#ada196);--pine:light-dark(#b98471,#3f2a44);--sh:light-dark(rgba(80,30,15,.2),rgba(0,0,0,.45))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
@@ -89,8 +89,8 @@ nav a:hover{background:var(--tint);color:var(--ink)}
 .mv .vw{position:relative;background:var(--sky1)}
 .mv .vw>svg{display:block;width:100%;height:260px}
 .cap{display:flex;gap:10px;align-items:flex-start;padding:10px 16px 12px;font-size:15px;line-height:1.4;min-height:66px;border-top:1px solid var(--line)}
-.cap b{flex:none;color:#fff;background:var(--act);border-radius:999px;padding:2px 10px;font-size:13px;margin-top:1px}
-.cap b.out{background:var(--ink);color:var(--bg)}
+.cap b{flex:none;white-space:nowrap;color:#fff;background:var(--act);border-radius:999px;padding:2px 10px;font-size:13px;margin-top:1px}
+.cap b.bout{background:var(--ink);color:var(--bg)}
 .film{display:flex;gap:6px;padding:0 16px 14px;overflow-x:auto}
 .film figure{margin:0;flex:1 0 64px;text-align:center;font-size:13px;color:var(--mut)}
 .film svg{display:block;width:100%;height:84px;background:var(--bg);border-radius:10px;border:2px solid transparent}
@@ -128,16 +128,19 @@ nav a:hover{background:var(--tint);color:var(--ink)}
 .em{margin-top:32px;padding:18px 22px;border-radius:16px;background:#c2331c;color:#fff;font-weight:500}
 footer{color:var(--mut);font-size:15px}
 .sun{fill:var(--sun)}
-.lg,.ar,.nk,.ft{fill:none;stroke:var(--fig);stroke-linecap:round;stroke-linejoin:round}
-.lg{stroke-width:12}.ar{stroke-width:9}.nk{stroke-width:9}.ft{stroke-width:7}
-.ae{fill:none;stroke:var(--edge);stroke-width:14;stroke-linecap:round;stroke-linejoin:round}
-.bd,.hd,.hn{fill:var(--fig)}
-.bd{stroke:var(--fig);stroke-width:8;stroke-linejoin:round}
+.ol{fill:var(--olc);stroke:var(--olc);stroke-width:3.2;stroke-linejoin:round}
+.cl{fill:url(#gc)}.pt{fill:url(#gp)}
+.sk{fill:var(--skin)}.fc{stroke:var(--olc);stroke-width:1.2}.nk{stroke:var(--olc);stroke-width:1}
+.hr{fill:var(--hair)}.sh{fill:var(--hair);stroke:var(--olc);stroke-width:1.5}.so{stroke:#f4efe9;stroke-width:1.6}
+.sa{stroke:var(--sash);stroke-width:5;stroke-linecap:round;fill:none}
+.dt{fill:none;stroke:var(--olc);stroke-width:1.1;stroke-linecap:round;opacity:.55}
+.ey{fill:none;stroke:var(--olc);stroke-width:1.3;stroke-linecap:round}
 .ch{fill:none;stroke:var(--pine);stroke-width:6;stroke-linecap:round}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gc" x1="0" x2="1" y1="0" y2="0"><stop offset="0" style="stop-color:var(--c1)"/><stop offset="1" style="stop-color:var(--c2)"/></linearGradient><linearGradient id="gp" x1="0" x2="1" y1="0" y2="0"><stop offset="0" style="stop-color:var(--p1)"/><stop offset="1" style="stop-color:var(--p2)"/></linearGradient></defs></svg>
 <section class="band" id="practice">
 <div class="wrap">
 <div class="top">
@@ -349,21 +352,38 @@ function resolve(p,chair){
  const [eR,hR]=p.re?[s(p.re),r]:IK(sR,r,UA,FA,1);
  const jL=[h[0]-HP,h[1]],jR=[h[0]+HP,h[1]];let kL,fL,kR,fR;
  if(chair){kL=[80,184];fL=[80,245];kR=[120,184];fR=[120,245]}
- else{fL=p.lf||[88,245];fR=p.rf||[112,245];[kL,fL]=p.lk?[p.lk,fL]:IK(jL,fL,TH,SN,-1);[kR,fR]=p.rk?[p.rk,fR]:IK(jR,fR,TH,SN,1)}
+ else{fL=p.lf||[88,245];fR=p.rf||[112,245];const dm=(j,f,k)=>{const m=[(j[0]+f[0])/2,(j[1]+f[1])/2];return[m[0]+(k[0]-m[0])*.4,m[1]+(k[1]-m[1])*.4]};[kL,fL]=p.lk?[p.lk,fL]:IK(jL,fL,TH,SN,-1);if(!p.lk)kL=dm(jL,fL,kL);[kR,fR]=p.rk?[p.rk,fR]:IK(jR,fR,TH,SN,1);if(!p.rk)kR=dm(jR,fR,kR)}
  return{hd,n,sL,sR,eL,hL,eR,hR,jL,jR,kL,fL,kR,fR};
 }
 const lerp=(a,b,u)=>{const o={};for(const k in a)o[k]=[a[k][0]+(b[k][0]-a[k][0])*u,a[k][1]+(b[k][1]-a[k][1])*u];return o};
 const ease=u=>u<.5?2*u*u:1-((-2*u+2)**2)/2;
 const P=a=>a[0].toFixed(1)+' '+a[1].toFixed(1);
+const F=n=>n.toFixed(1);
+function seg(A,B,wa,wb){const dx=B[0]-A[0],dy=B[1]-A[1],d=Math.hypot(dx,dy)||1,px=-dy/d,py=dx/d,a=wa/2,b=wb/2;
+ const c=(q,r)=>`M${F(q[0]-r)} ${F(q[1])}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`;
+ return `M${F(A[0]+px*a)} ${F(A[1]+py*a)}L${F(B[0]+px*b)} ${F(B[1]+py*b)}L${F(B[0]-px*b)} ${F(B[1]-py*b)}L${F(A[0]-px*a)} ${F(A[1]-py*a)}Z`+c(A,a)+c(B,b)}
+const two=(d,cl)=>`<path class="ol" d="${d}"/><path class="${cl}" d="${d}"/>`;
+function hand(E,H){const dx=H[0]-E[0],dy=H[1]-E[1],d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d,ang=Math.atan2(dy,dx)*180/Math.PI-90;
+ return `<ellipse class="sk" cx="${F(H[0]+ux*5)}" cy="${F(H[1]+uy*5)}" rx="4.4" ry="6.6" transform="rotate(${F(ang)} ${F(H[0]+ux*5)} ${F(H[1]+uy*5)})"/>`}
 function fig(J,chair){
- const arms=`M${P(J.sL)}L${P(J.eL)}L${P(J.hL)}M${P(J.sR)}L${P(J.eR)}L${P(J.hR)}`;
- return (chair?'<path class="ch" d="M64 176h72M70 178v67M130 178v67M64 140v36"/>':'')+
- `<path class="lg" d="M${P(J.jL)}L${P(J.kL)}L${P(J.fL)}M${P(J.jR)}L${P(J.kR)}L${P(J.fR)}"/>`+
- `<path class="ft" d="M${P(J.fL)}l-9 0M${P(J.fR)}l9 0"/>`+
- `<path class="bd" d="M${P(J.sL)}L${P(J.sR)}L${P([J.jR[0]+4,J.jR[1]+6])}L${P([J.jL[0]-4,J.jL[1]+6])}Z"/>`+
- `<path class="nk" d="M${P(J.n)}L${P(J.hd)}"/><circle class="hd" cx="${J.hd[0].toFixed(1)}" cy="${J.hd[1].toFixed(1)}" r="13"/>`+
- `<path class="ae" d="${arms}"/><path class="ar" d="${arms}"/>`+
- `<circle class="hn" cx="${J.hL[0].toFixed(1)}" cy="${J.hL[1].toFixed(1)}" r="4.6"/><circle class="hn" cx="${J.hR[0].toFixed(1)}" cy="${J.hR[1].toFixed(1)}" r="4.6"/>`;
+ const h=[(J.jL[0]+J.jR[0])/2,(J.jL[1]+J.jR[1])/2],n=J.n,sL=J.sL,sR=J.sR,[cx,cy]=J.hd;
+ const ank=(k,f)=>[f[0],f[1]-10];
+ const shoe=(f,o)=>`<path class="sh" d="M${F(f[0]-8+o*3)} ${F(f[1]+1)}q0-9 8-9q8 0 8 9z"/><path class="so" d="M${F(f[0]-8+o*3)} ${F(f[1]+.5)}h16"/>`;
+ const legs=seg(J.jL,J.kL,19,15.5)+seg(J.kL,ank(J.kL,J.fL),15.5,15)+seg(J.jR,J.kR,19,15.5)+seg(J.kR,ank(J.kR,J.fR),15.5,15);
+ const wl=[h[0]-12,h[1]-15],wr=[h[0]+12,h[1]-15];
+ const torso=`M${F(n[0]-6)} ${F(n[1])}Q${F(sL[0]+1)} ${F(sL[1]-5)} ${F(sL[0]-4)} ${F(sL[1]+5)}L${F(wl[0])} ${F(wl[1])}L${F(J.jL[0]-7)} ${F(h[1]+14)}Q${F(h[0])} ${F(h[1]+18)} ${F(J.jR[0]+7)} ${F(h[1]+14)}L${F(wr[0])} ${F(wr[1])}L${F(sR[0]+4)} ${F(sR[1]+5)}Q${F(sR[0]-1)} ${F(sR[1]-5)} ${F(n[0]+6)} ${F(n[1])}Z`;
+ const arms=seg(sL,J.eL,13,12)+seg(J.eL,J.hL,12,14)+seg(sR,J.eR,13,12)+seg(J.eR,J.hR,12,14);
+ return (chair?'<path class="ch" d="M62 176h76M68 178v67M132 178v67M64 140v36M136 140v36"/>':'')+
+ two(legs,'pt')+shoe(J.fL,-1)+shoe(J.fR,1)+
+ `<path class="sk nk" d="M${F(n[0]-4.5)} ${F(n[1]+2)}L${F(cx-4.5)} ${F(cy+8)}L${F(cx+4.5)} ${F(cy+8)}L${F(n[0]+4.5)} ${F(n[1]+2)}Z"/>`+
+ two(torso,'cl')+
+ `<path class="dt" d="M${F(n[0]-6)} ${F(n[1]+1)}Q${F(n[0])} ${F(n[1]+6)} ${F(n[0]+6)} ${F(n[1]+1)}M${F(n[0]+2)} ${F(n[1]+5)}Q${F(n[0]+8)} ${F(n[1]+22)} ${F(wr[0]-2)} ${F(wr[1]-2)}M${F(n[0]+4)} ${F(n[1]+11)}h6M${F(n[0]+7)} ${F(n[1]+20)}h6"/>`+
+ `<path class="sa" d="M${F(wl[0]+1)} ${F(wl[1]+2)}L${F(wr[0]-1)} ${F(wr[1]+2)}"/>`+
+ two(arms,'cl')+hand(J.eL,J.hL)+hand(J.eR,J.hR)+
+ `<circle class="sk" cx="${F(cx-10.5)}" cy="${F(cy+1)}" r="2.8"/><circle class="sk" cx="${F(cx+10.5)}" cy="${F(cy+1)}" r="2.8"/>`+
+ `<ellipse class="sk fc" cx="${F(cx)}" cy="${F(cy)}" rx="10.5" ry="12.5"/>`+
+ `<path class="hr" d="M${F(cx-11)} ${F(cy+1)}Q${F(cx-12.5)} ${F(cy-15)} ${F(cx)} ${F(cy-14)}Q${F(cx+12.5)} ${F(cy-15)} ${F(cx+11)} ${F(cy+1)}Q${F(cx+9)} ${F(cy-7)} ${F(cx+2)} ${F(cy-8)}Q${F(cx-7)} ${F(cy-8.5)} ${F(cx-11)} ${F(cy+1)}Z"/>`+
+ `<path class="ey" d="M${F(cx-6.5)} ${F(cy+1.5)}q2.3 1.6 4.6 0M${F(cx+1.9)} ${F(cy+1.5)}q2.3 1.6 4.6 0M${F(cx-2)} ${F(cy+7)}q2 1 4 0"/>`;
 }
 
 /* state and timeline */
@@ -464,7 +484,7 @@ function anim(now){
   const tt=RM?a.fr[0].t0+.001+0*T0:T0%a.L;let i=a.fr.length-1;while(i>0&&tt<a.fr[i].t0)i--;
   const f=a.fr[i],pv=a.fr[(i+a.fr.length-1)%a.fr.length].J,u=Math.min(1,(tt-f.t0)/f.d);
   if(!RM||a.cur===-1)$('mf-'+id).innerHTML=fig(lerp(pv,f.J,RM?1:ease(u)),false);
-  if(i!==a.cur){a.cur=i;const c=$('mc-'+id);c.innerHTML=`<b class="${f.b}">${f.b==='in'?'Breathe in':'Breathe out'}</b><span></span>`;c.lastChild.textContent=f.c;[...$('ms-'+id).children].forEach((x,k)=>x.classList.toggle('on',k===i))}
+  if(i!==a.cur){a.cur=i;const c=$('mc-'+id);c.innerHTML=`<b class="b${f.b}">${f.b==='in'?'Breathe in':'Breathe out'}</b><span></span>`;c.lastChild.textContent=f.c;[...$('ms-'+id).children].forEach((x,k)=>x.classList.toggle('on',k===i))}
  }
 }
 const io=new IntersectionObserver(es=>es.forEach(e=>{AN[e.target.dataset.a].vis=e.isIntersecting}));

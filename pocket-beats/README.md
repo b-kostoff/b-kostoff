@@ -1,6 +1,6 @@
 # Pocket beats
 
-A simple phone-friendly music maker: a 16-step sequencer with kick, snare, hi-hat, bass, keys, power-chord guitar and a chord pad.
+A simple phone-friendly music maker: a 16-step sequencer with kick, snare, clap, hi-hat, cowbell, bass, keys, power-chord guitar and a chord pad.
 
 - Tap squares to add hits, notes and chords, press play to loop.
 - Tempo, swing, and any major or minor key. Bass, keys and guitar use the key's pentatonic scale; the pad plays the key's seventh chords.

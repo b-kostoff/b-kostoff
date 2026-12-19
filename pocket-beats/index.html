@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pocket beats</title>
-<meta name="claude:search" content="A simple phone-friendly music maker: a 16-step sequencer with kick, snare, clap, hi-hat and cowbell drums plus a bass line, a keys melody, a chord pad and a distorted power-chord guitar with amp choices including a scooped groove-metal tone, and a classic 808 drum kit and 808 bass. Tap squares to place hits and notes, press play to loop the pattern, change tempo, key and swing, add drive, phaser and echo effects to each group, share beats with friends as a link or code, try presets by genre such as 80s rap, 90s boom bap, G-funk, trap, house, hard techno, rock and roll, heavy metal, groove metal, jazz, R&B, funk and reggae or shuffle a random groove. Looks like a small colourful hardware groovebox or drum machine.">
+<meta name="claude:search" content="A simple phone-friendly music maker: a 16-step sequencer with kick, snare, clap, closed and open hi-hats, toms and cowbell plus a bass line, a keys melody with seven sounds such as electric piano, organ, G-funk lead and acid, a chord pad and a distorted power-chord guitar with amp choices including a scooped groove-metal tone, and a classic 808 drum kit and 808 bass. Tap squares to place hits and notes, press play to loop the pattern, change tempo, key and swing, add drive, phaser and echo effects to each group, share beats with friends as a link or code, try presets by genre such as 80s rap, 90s boom bap, G-funk, trap, house, hard techno, rock and roll, heavy metal, groove metal, jazz, R&B, funk and reggae or shuffle a random groove. Looks like a small colourful hardware groovebox or drum machine.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#2340d9,#0f1a66);--box:light-dark(#f4f4f6,#1b1e2a);--well:light-dark(#dfe0e6,#11131c);
 --ink:light-dark(#15161c,#eceef5);--dim:light-dark(#5d6070,#9a9eb3);--off:light-dark(#ffffff,#262a3a);--beat:light-dark(#ececf1,#2e3346);
---kick:#ff5a4e;--snare:#ffc23a;--hat:#2fd1a8;--bass:#8a6cff;--keys:#ff73b9;--gtr:#ff8a1f;--pad:#3ea8ff;--clap:#b6e03c;--cow:#c08a52}
+--kick:#ff5a4e;--snare:#ffc23a;--hat:#2fd1a8;--bass:#8a6cff;--keys:#ff73b9;--gtr:#ff8a1f;--pad:#3ea8ff;--clap:#b6e03c;--cow:#c08a52;--ohat:#7fe3c9;--ltom:#e0533f;--htom:#f08a6c;--drums:#ff5a4e}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -43,8 +43,9 @@ select{height:44px;border-radius:12px;border:0;background:var(--well);padding:0 
 .tabs button[aria-selected=true]{background:var(--off);box-shadow:0 1px 3px rgba(0,0,0,.15)}
 #grid{margin-top:12px;display:grid;gap:14px}
 .blk{display:grid;gap:5px}
-.row{display:grid;grid-template-columns:52px repeat(var(--n),minmax(0,1fr));gap:4px;align-items:stretch}
-.lab{font-size:13px;font-weight:700;display:flex;align-items:center;color:var(--dim);border:0;background:none;padding:0;text-align:left}
+.row{display:grid;grid-template-columns:64px repeat(var(--n),minmax(0,1fr));gap:4px;align-items:stretch}
+.lab{font-size:13px;font-weight:700;display:flex;align-items:center;color:var(--dim);border:0;background:none;padding:0;text-align:left;line-height:1.1}
+button.lab{color:var(--ink)}button.lab.m{opacity:.4;text-decoration:line-through}.hint{font-size:13px;color:var(--dim);margin:0 0 2px}
 .cell{height:40px;border:0;border-radius:8px;background:var(--off);padding:0}
 .cell.q{background:var(--beat)}
 .cell.on{background:var(--c)}
@@ -64,7 +65,7 @@ select{height:44px;border-radius:12px;border:0;background:var(--well);padding:0 
 #note button{border:0;background:#15161c;color:#fff;border-radius:10px;height:40px;padding:0 12px;font-weight:700}
 #ampw{flex:1 1 100%;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--dim)}#ampw select{flex:1;background:var(--off)}
 footer{color:#fff;opacity:.85;font-size:14px;margin-top:14px;text-align:center}
-@media(min-width:620px){.chips{grid-template-columns:repeat(9,minmax(0,1fr))}.cell{height:46px}.pitched .cell{height:34px}}
+@media(min-width:620px){.chips{grid-template-columns:repeat(5,minmax(0,1fr))}.cell{height:46px}.pitched .cell{height:34px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -119,8 +120,8 @@ const N=16;
 const PENT={min:[0,3,5,7,10,12,15,17],maj:[0,2,4,7,9,12,14,16]};
 const DIA={min:[0,2,3,5,7,8,10],maj:[0,2,4,5,7,9,11]};
 const NAMES=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
-const TR=[{id:'kick',name:'Kick',g:'drums'},{id:'snare',name:'Snare',g:'drums'},{id:'hat',name:'Hat',g:'drums'},{id:'bass',name:'Bass',g:'bass'},{id:'keys',name:'Keys',g:'keys'},{id:'gtr',name:'Guitar',g:'gtr'},{id:'pad',name:'Pad',g:'pad'},{id:'clap',name:'Clap',g:'drums'},{id:'cow',name:'Cowbell',g:'drums'}];
-const DR=['kick','snare','clap','hat','cow'],SHOW=['kick','snare','clap','hat','cow','bass','keys','gtr','pad'];
+const TR=[{id:'kick',name:'Kick',g:'drums'},{id:'snare',name:'Snare',g:'drums'},{id:'hat',name:'Hat',g:'drums'},{id:'bass',name:'Bass',g:'bass'},{id:'keys',name:'Keys',g:'keys'},{id:'gtr',name:'Guitar',g:'gtr'},{id:'pad',name:'Pad',g:'pad'},{id:'clap',name:'Clap',g:'drums'},{id:'cow',name:'Cowbell',g:'drums'},{id:'ohat',name:'Open hat',g:'drums'},{id:'ltom',name:'Low tom',g:'drums'},{id:'htom',name:'High tom',g:'drums'}];
+const DR=['kick','snare','clap','hat','ohat','ltom','htom','cow'];
 const GROUPS=['drums','bass','keys','gtr','pad'],GNAME={drums:'Drums',bass:'Bass',keys:'Keys',gtr:'Guitar',pad:'Pad'},PITCH=['bass','keys','gtr','pad'],FX=['drive','phaser','echo'];
 /* guitar amps: pre-boost, clipping, then tone stack and speaker cabinet */
 const AMPS=[
@@ -129,28 +130,29 @@ const AMPS=[
  {name:'Scooped groove metal (Dimebag-style)',inG:1.7,hp:160,bF:1000,b:7,k1:22,b1:0,hard:1,k2:4,loF:100,lo:7,midF:650,mid:-12,hiF:3600,hi:6,cab:6200,out:.15,down:2,gate:.012,squeal:1}
 ];
 const KITS=['Standard','808 drum machine'],BSND=['Synth bass','808 bass (long sub boom)'];
-const PICK={drums:{l:'Kit',k:'kit',o:KITS},bass:{l:'Sound',k:'bsnd',o:BSND},gtr:{l:'Amp',k:'gtone',o:AMPS.map(a=>a.name)}};
+const KSND=['Soft synth','Electric piano','Organ','Whiny lead (G-funk)','Music box bell','Synth brass','Acid (303-style)'];
+const PICK={drums:{l:'Kit',k:'kit',o:KITS},bass:{l:'Sound',k:'bsnd',o:BSND},keys:{l:'Sound',k:'ksnd',o:KSND},gtr:{l:'Amp',k:'gtone',o:AMPS.map(a=>a.name)}};
 const sc=()=>PENT[S.mode?'maj':'min'],dia=()=>DIA[S.mode?'maj':'min'];
 const fx0=()=>({drive:0,phaser:0,echo:0});
 const fxAll=(o={})=>Object.fromEntries(GROUPS.map(g=>[g,{...fx0(),...(o[g]||{})}]));
-const blank=()=>({bpm:96,swing:0,root:9,mode:0,gtone:1,kit:0,bsnd:0,fx:fxAll(),tab:'drums',mute:{},kick:Array(N).fill(0),snare:Array(N).fill(0),hat:Array(N).fill(0),clap:Array(N).fill(0),cow:Array(N).fill(0),bass:Array(N).fill(-1),keys:Array(N).fill(-1),gtr:Array(N).fill(-1),pad:Array(N).fill(-1)});
+const blank=()=>({bpm:96,swing:0,root:9,mode:0,gtone:1,kit:0,bsnd:0,ksnd:0,fx:fxAll(),tab:'drums',mute:{},kick:Array(N).fill(0),snare:Array(N).fill(0),hat:Array(N).fill(0),clap:Array(N).fill(0),cow:Array(N).fill(0),ohat:Array(N).fill(0),ltom:Array(N).fill(0),htom:Array(N).fill(0),bass:Array(N).fill(-1),keys:Array(N).fill(-1),gtr:Array(N).fill(-1),pad:Array(N).fill(-1)});
 const bits=s=>[...s].map(c=>+c);
 const notes=s=>s.split(' ').map(c=>c==='.'?-1:+c);
 const PR=[
- ['Hip-hop',"'80s rap (808 drum machine)",{bpm:100,kit:1,bsnd:1,root:4,kick:'1000000100100000',snare:'0000100000001000',clap:'0000100000001000',cow:'0000001000000010',hat:'1010101010101010',bass:'0 . . . . . . 0 . . 0 . . . . .',keys:'. . . . . . . . . . . . 5 . 4 .',fx:{drums:{drive:10},keys:{echo:20}}}],
- ['Hip-hop',"'90s boom bap (East Coast)",{bpm:90,swing:45,root:5,kick:'1000000110100000',snare:'0000100000001001',hat:'1011101010111010',bass:'0 . . . . . 0 2 . . . . 1 . . .',keys:'. . . . 5 . 4 . . . . . 3 . 2 .',pad:'0 . . . . . . . 3 . . . . . . .',fx:{drums:{drive:15},pad:{echo:15}}}],
- ['Hip-hop',"G-funk (West Coast '90s)",{bpm:94,kit:1,swing:25,root:9,kick:'1000001000100100',snare:'0000100000001000',clap:'0000100000001000',hat:'1010101010101010',bass:'0 . . 0 . . 3 . 4 . . 3 . 2 0 .',keys:'. . . . . . . 7 . . . . 6 . 5 .',pad:'0 . . . . . . . 3 . . . . . . .',fx:{keys:{phaser:30,echo:30},pad:{phaser:25}}}],
- ['Hip-hop','Trap (modern, 808s)',{bpm:140,root:1,kit:1,bsnd:1,kick:'1000000100100000',snare:'0000000010000000',clap:'0000000010000000',hat:'1010101010111111',bass:'0 . . . . . . 0 . . 0 . . . 5 .',pad:'0 . . . . . . . 5 . . . . . . .',fx:{bass:{drive:25},pad:{echo:30}}}],
- ['Electronic','House (four on the floor)',{bpm:122,root:2,kick:'1000100010001000',snare:'0000100000001000',hat:'0010001000100010',bass:'. . 0 . . . 0 . . . 3 . . . 2 .',keys:'7 . . 5 . . 4 . 7 . . 5 . . 3 .',pad:'0 . . . . . . . 5 . . . . . . .',fx:{keys:{phaser:30,echo:20},pad:{phaser:40}}}],
- ['Electronic','Hard techno',{bpm:150,root:5,fx:{drums:{drive:60,phaser:15},bass:{drive:75,phaser:55},keys:{drive:20,phaser:40,echo:45}},kick:'1000100010001000',snare:'0000100000001000',hat:'1011101110111011',bass:'. 0 0 . . 0 0 . . 0 0 . . 0 1 .',keys:'. . 5 . . . 5 . . . . . 7 . 6 .'}],
- ['Electronic','Lo-fi chill',{bpm:84,swing:35,root:9,kick:'1000001000100000',snare:'0000100000001000',hat:'1010101010101010',bass:'0 . . 0 . . 2 . 0 . . . 4 . 3 .',keys:'. . 5 . . 7 . . . . 6 . 5 . . .',pad:'0 . . . . . . . 5 . . . . . . .',fx:{drums:{drive:20},keys:{echo:30},pad:{phaser:20}}}],
+ ['Hip-hop',"'80s rap (808 drum machine)",{ksnd:5,htom:'0000000000000100',ltom:'0000000000000001',bpm:100,kit:1,bsnd:1,root:4,kick:'1000000100100000',snare:'0000100000001000',clap:'0000100000001000',cow:'0000001000000010',hat:'1010101010101010',bass:'0 . . . . . . 0 . . 0 . . . . .',keys:'. . . . . . . . . . . . 5 . 4 .',fx:{drums:{drive:10},keys:{echo:20}}}],
+ ['Hip-hop',"'90s boom bap (East Coast)",{ksnd:1,bpm:90,swing:45,root:5,kick:'1000000110100000',snare:'0000100000001001',hat:'1011101010111010',bass:'0 . . . . . 0 2 . . . . 1 . . .',keys:'. . . . 5 . 4 . . . . . 3 . 2 .',pad:'0 . . . . . . . 3 . . . . . . .',fx:{drums:{drive:15},pad:{echo:15}}}],
+ ['Hip-hop',"G-funk (West Coast '90s)",{ksnd:3,ohat:'0000000000000010',bpm:94,kit:1,swing:25,root:9,kick:'1000001000100100',snare:'0000100000001000',clap:'0000100000001000',hat:'1010101010101010',bass:'0 . . 0 . . 3 . 4 . . 3 . 2 0 .',keys:'. . . . . . . 7 . . . . 6 . 5 .',pad:'0 . . . . . . . 3 . . . . . . .',fx:{keys:{phaser:30,echo:30},pad:{phaser:25}}}],
+ ['Hip-hop','Trap (modern, 808s)',{ksnd:4,keys:'. . 7 . . 5 . . . . 6 . . 5 . .',ohat:'0000000000100000',bpm:140,root:1,kit:1,bsnd:1,kick:'1000000100100000',snare:'0000000010000000',clap:'0000000010000000',hat:'1010101010111111',bass:'0 . . . . . . 0 . . 0 . . . 5 .',pad:'0 . . . . . . . 5 . . . . . . .',fx:{bass:{drive:25},pad:{echo:30}}}],
+ ['Electronic','House (four on the floor)',{ksnd:2,ohat:'0010001000100010',bpm:122,root:2,kick:'1000100010001000',snare:'0000100000001000',hat:'1000100010001000',bass:'. . 0 . . . 0 . . . 3 . . . 2 .',keys:'7 . . 5 . . 4 . 7 . . 5 . . 3 .',pad:'0 . . . . . . . 5 . . . . . . .',fx:{keys:{phaser:30,echo:20},pad:{phaser:40}}}],
+ ['Electronic','Hard techno',{ksnd:6,bpm:150,root:5,fx:{drums:{drive:60,phaser:15},bass:{drive:75,phaser:55},keys:{drive:20,phaser:40,echo:45}},kick:'1000100010001000',snare:'0000100000001000',hat:'1011101110111011',bass:'. 0 0 . . 0 0 . . 0 0 . . 0 1 .',keys:'. . 5 . . . 5 . . . . . 7 . 6 .'}],
+ ['Electronic','Lo-fi chill',{ksnd:1,bpm:84,swing:35,root:9,kick:'1000001000100000',snare:'0000100000001000',hat:'1010101010101010',bass:'0 . . 0 . . 2 . 0 . . . 4 . 3 .',keys:'. . 5 . . 7 . . . . 6 . 5 . . .',pad:'0 . . . . . . . 5 . . . . . . .',fx:{drums:{drive:20},keys:{echo:30},pad:{phaser:20}}}],
  ['Rock and metal',"Rock and roll ('50s boogie)",{bpm:168,swing:50,root:9,mode:1,gtone:0,kick:'1000100010001000',snare:'0000100000001000',hat:'1010101010101010',bass:'0 . 2 . 3 . 4 . 5 . 4 . 3 . 2 .',gtr:'0 . 0 . 0 . 0 . 0 . 0 . 0 . 0 .'}],
  ['Rock and metal','Heavy metal (thrash gallop)',{bpm:140,root:4,gtone:1,fx:{drums:{drive:10},bass:{drive:35},gtr:{drive:30,echo:10}},kick:'1111111111111111',snare:'0000100000001000',hat:'1010101010101010',bass:'0 0 0 0 0 0 1 . 0 0 0 0 3 . 2 .',gtr:'0 0 0 0 0 0 1 . 0 0 0 0 3 . 2 .'}],
  ['Rock and metal',"Groove metal ('90s, scooped tone)",{bpm:118,root:4,gtone:2,fx:{bass:{drive:40},gtr:{drive:20,echo:12}},kick:'1101001010110100',snare:'0000100000001000',hat:'1010101010101010',bass:'0 0 . 0 . . 0 . 1 . 0 0 . 3 . .',gtr:'0 0 . 0 . . 0 . 1 . 0 0 . 3 . .'}],
- ['Jazz, soul and more','Jazz swing',{bpm:132,swing:60,root:2,kick:'1000000000000000',snare:'0000000100000010',hat:'1000101010001010',bass:'0 . . . 1 . . . 2 . . . 3 . . .',pad:'3 . . . . . . . 6 . . . 0 . . .',keys:'. . . . . . 7 . . . . . . 5 . .',fx:{pad:{echo:10},keys:{echo:15}}}],
- ['Jazz, soul and more',"R&B slow jam ('90s)",{bpm:68,kit:1,swing:35,root:3,kick:'1000000100100100',snare:'0000000000000000',clap:'0000100000001000',hat:'1010101010101011',bass:'0 . . . . . 0 2 3 . . . 2 . 1 .',keys:'. . . . . . 7 . . 6 . . 5 . . .',pad:'0 . . . . . . . 5 . . . . . . .',fx:{keys:{echo:35},pad:{phaser:25,echo:20}}}],
- ['Jazz, soul and more','Funk',{bpm:104,swing:20,root:4,gtone:0,kick:'1000001000100100',snare:'0000100100001000',hat:'1111111111111111',bass:'0 . 0 5 . 0 . 3 . . 0 . 4 . 3 2',keys:'. . . . 7 . . 7 . . . . . . 7 .',fx:{keys:{phaser:35}}}],
- ['Jazz, soul and more','Reggae one drop',{bpm:76,swing:30,root:7,kick:'0000000010000000',snare:'0000000010000000',hat:'1010101010101010',bass:'. . . . . . . . 0 . . 0 . 2 3 .',keys:'. . 5 . . . 5 . . . 5 . . . 5 .',fx:{keys:{echo:30}}}],
+ ['Jazz, soul and more','Jazz swing',{ksnd:1,bpm:132,swing:60,root:2,kick:'1000000000000000',snare:'0000000100000010',hat:'1000101010001010',bass:'0 . . . 1 . . . 2 . . . 3 . . .',pad:'3 . . . . . . . 6 . . . 0 . . .',keys:'. . . . . . 7 . . . . . . 5 . .',fx:{pad:{echo:10},keys:{echo:15}}}],
+ ['Jazz, soul and more',"R&B slow jam ('90s)",{ksnd:1,bpm:68,kit:1,swing:35,root:3,kick:'1000000100100100',snare:'0000000000000000',clap:'0000100000001000',hat:'1010101010101011',bass:'0 . . . . . 0 2 3 . . . 2 . 1 .',keys:'. . . . . . 7 . . 6 . . 5 . . .',pad:'0 . . . . . . . 5 . . . . . . .',fx:{keys:{echo:35},pad:{phaser:25,echo:20}}}],
+ ['Jazz, soul and more','Funk',{ksnd:5,ohat:'0000000000000010',bpm:104,swing:20,root:4,gtone:0,kick:'1000001000100100',snare:'0000100100001000',hat:'1111111111111111',bass:'0 . 0 5 . 0 . 3 . . 0 . 4 . 3 2',keys:'. . . . 7 . . 7 . . . . . . 7 .',fx:{keys:{phaser:35}}}],
+ ['Jazz, soul and more','Reggae one drop',{ksnd:2,bpm:76,swing:30,root:7,kick:'0000000010000000',snare:'0000000010000000',hat:'1010101010101010',bass:'. . . . . . . . 0 . . 0 . 2 3 .',keys:'. . 5 . . . 5 . . . 5 . . . 5 .',fx:{keys:{echo:30}}}],
  ['Start over','Empty',{}]
 ];
 const PRESETS=Object.fromEntries(PR.map(([,n,o])=>[n,o]));
@@ -177,27 +179,33 @@ window.claude?.hot?.snapshot?.(()=>S);
 const A='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-';
 const q62=x=>Math.round(x/100*62),un62=v=>Math.round(v/62*100);
 function encode(){
-  let c='pb4';
-  for(let i=0;i<N;i++)c+=A[S.kick[i]|S.snare[i]<<1|S.hat[i]<<2|S.clap[i]<<3|S.cow[i]<<4];
+  let c='pb5';
+  for(let i=0;i<N;i++)c+=A[S.kick[i]|S.snare[i]<<1|S.hat[i]<<2|S.clap[i]<<3]+A[S.cow[i]|S.ohat[i]<<1|S.ltom[i]<<2|S.htom[i]<<3];
   PITCH.forEach(id=>{for(let i=0;i<N;i++)c+=A[S[id][i]+1]});
-  const b=S.bpm-60;c+=A[b/63|0]+A[b%63]+A[S.swing]+A[S.root]+A[S.mode]+A[S.gtone]+A[S.kit]+A[S.bsnd];
+  const b=S.bpm-60;c+=A[b/63|0]+A[b%63]+A[S.swing]+A[S.root]+A[S.mode]+A[S.gtone]+A[S.kit]+A[S.bsnd]+A[S.ksnd];
   GROUPS.forEach(g=>FX.forEach(k=>c+=A[q62(S.fx[g][k])]));
-  const m=TR.map((t,i)=>S.mute[t.id]?1<<i:0).reduce((a,b)=>a|b,0);c+=A[m&7]+A[m>>3&7]+A[m>>6];
+  const ids=[...TR.map(t=>t.id),'drums'];let m=0;ids.forEach((id,i)=>{if(S.mute[id])m|=1<<i});
+  for(let i=0;i<15;i+=3)c+=A[m>>i&7];
   return c;
 }
 function decode(str){
-  const m=/pb4([0-9A-Za-z-]{106})/.exec(str||'')||/pb3([0-9A-Za-z-]{106})/.exec(str||'')||/pb2([0-9A-Za-z-]{104})/.exec(str||'')||/pb1([0-9A-Za-z-]{82})/.exec(str||'');if(!m)return null;
-  const v4=m[0].startsWith('pb4'),v3=v4||m[0].startsWith('pb3'),v2=v3||m[0].startsWith('pb2'),v=[...m[1]].map(ch=>A.indexOf(ch));let p=0;const o=blank();
-  const pit=v2?PITCH:['bass','keys','gtr'],grp=v2?GROUPS:['drums','bass','keys','gtr'],tr=v4?TR:v2?TR.slice(0,7):TR.slice(0,6);
-  for(let i=0;i<N;i++){const x=v[p++];if(x>(v4?31:7))return null;o.kick[i]=x&1;o.snare[i]=x>>1&1;o.hat[i]=x>>2&1;o.clap[i]=x>>3&1;o.cow[i]=x>>4&1}
+  const m=/pb5([0-9A-Za-z-]{125})/.exec(str||'')||/pb4([0-9A-Za-z-]{106})/.exec(str||'')||/pb3([0-9A-Za-z-]{106})/.exec(str||'')||/pb2([0-9A-Za-z-]{104})/.exec(str||'')||/pb1([0-9A-Za-z-]{82})/.exec(str||'');if(!m)return null;
+  const ver=+m[0][2],v=[...m[1]].map(ch=>A.indexOf(ch));let p=0;const o=blank();
+  const pit=ver>=2?PITCH:['bass','keys','gtr'],grp=ver>=2?GROUPS:['drums','bass','keys','gtr'];
+  const ids=ver>=5?[...TR.map(t=>t.id),'drums']:TR.slice(0,ver>=4?9:ver>=2?7:6).map(t=>t.id);
+  for(let i=0;i<N;i++){
+    if(ver>=5){const x=v[p++],y=v[p++];if(x>15||y>15)return null;o.kick[i]=x&1;o.snare[i]=x>>1&1;o.hat[i]=x>>2&1;o.clap[i]=x>>3&1;o.cow[i]=y&1;o.ohat[i]=y>>1&1;o.ltom[i]=y>>2&1;o.htom[i]=y>>3&1}
+    else{const x=v[p++];if(x>(ver>=4?31:7))return null;o.kick[i]=x&1;o.snare[i]=x>>1&1;o.hat[i]=x>>2&1;o.clap[i]=x>>3&1;o.cow[i]=x>>4&1}
+  }
   for(const id of pit)for(let i=0;i<N;i++){const x=v[p++];if(x>(id==='pad'?7:8))return null;o[id][i]=x-1}
   o.bpm=Math.min(180,Math.max(60,60+v[p]*63+v[p+1]));p+=2;
   o.swing=Math.min(60,v[p++]);o.root=v[p++];if(o.root>11)return null;
-  if(v2){o.mode=v[p++]?1:0;o.gtone=Math.min(AMPS.length-1,v[p++])}
-  if(v3){o.kit=v[p++]?1:0;o.bsnd=v[p++]?1:0}
+  if(ver>=2){o.mode=v[p++]?1:0;o.gtone=Math.min(AMPS.length-1,v[p++])}
+  if(ver>=3){o.kit=v[p++]?1:0;o.bsnd=v[p++]?1:0}
+  if(ver>=5)o.ksnd=Math.min(KSND.length-1,v[p++]);
   for(const g of grp)for(const k of FX)o.fx[g][k]=Math.min(100,un62(v[p++]));
   let mm=0;for(let i=0;p<v.length;i+=3)mm|=v[p++]<<i;
-  tr.forEach((t,i)=>{if(mm>>i&1)o.mute[t.id]=true});
+  ids.forEach((id,i)=>{if(mm>>i&1)o.mute[id]=true});
   return o;
 }
 const BASE=/github\.io$/.test(location.hostname)?location.origin+location.pathname:'https://b-kostoff.github.io/b-kostoff/pocket-beats/';
@@ -207,7 +215,7 @@ const grid=$('grid'),chips=$('chips');
 $('key').innerHTML=['Minor keys','Major keys'].map((g,md)=>`<optgroup label="${g}">`+NAMES.map((n,i)=>`<option value="${i+12*md}">${n} ${md?'major':'minor'}</option>`).join('')+'</optgroup>').join('');
 const pg=[...new Set(PR.map(x=>x[0]))];
 $('preset').innerHTML+=pg.map(g=>`<optgroup label="${g}">`+PR.filter(x=>x[0]===g).map(x=>`<option>${x[1].replace(/&/g,'&amp;')}</option>`).join('')+'</optgroup>').join('');
-chips.innerHTML=SHOW.map(id=>TR.find(t=>t.id===id)).map(t=>`<button class="chip" id="c-${t.id}" style="--c:var(--${t.id})" aria-pressed="true" title="Mute or unmute">${t.name}<i></i></button>`).join('');
+chips.innerHTML=GROUPS.map(g=>`<button class="chip" id="c-${g}" style="--c:var(--${g})" aria-pressed="true" title="Mute or unmute">${GNAME[g]}<i></i></button>`).join('');
 
 /* chord on scale degree d: stack thirds inside the key, four notes (a seventh chord) */
 function chord(d){const D=dia();return [0,2,4,6].map(k=>{const i=d+k;return D[i%7]+12*Math.floor(i/7)})}
@@ -229,12 +237,12 @@ function render(){
     const cols=[...Array(n)].map((_,i)=>b+i);
     blocks.push(`<div class="blk ${S.tab!=='drums'?'pitched':''}" style="--n:${n}">`+
       `<div class="row nums"><span></span>${cols.map(s=>`<span>${s%4===0?s/4+1:''}</span>`).join('')}</div>`+
-      rs.map((r,ri)=>`<div class="row" style="--c:var(--${r.tr})"><span class="lab">${r.label}</span>${cols.map(s=>
+      rs.map((r,ri)=>`<div class="row" style="--c:var(--${r.tr})">${r.v===null?`<button class="lab${S.mute[r.tr]?' m':''}" data-m="${r.tr}" aria-pressed="${!S.mute[r.tr]}" title="Tap to mute or unmute">${r.label}</button>`:`<span class="lab">${r.label}</span>`}${cols.map(s=>
         `<button class="cell${Math.floor(s/4)%2?' q':''}${on(r,s)?' on':''}" data-r="${ri}" data-s="${s}" aria-label="${r.label} step ${s+1}" aria-pressed="${on(r,s)}"></button>`).join('')}</div>`).join('')+`</div>`);
   }
-  grid.innerHTML=blocks.join('');
+  grid.innerHTML=(S.tab==='drums'?'<p class="hint">Tap a drum’s name to mute just that drum.</p>':'')+blocks.join('');
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===S.tab));
-  TR.forEach(t=>{const c=$('c-'+t.id);c.classList.toggle('mute',!!S.mute[t.id]);c.setAttribute('aria-pressed',!S.mute[t.id])});
+  GROUPS.forEach(g=>{const c=$('c-'+g);c.classList.toggle('mute',!!S.mute[g]);c.setAttribute('aria-pressed',!S.mute[g])});
   $('bpm').value=S.bpm;$('bpmv').textContent=S.bpm+' bpm';
   $('swing').value=S.swing;$('swv').textContent=S.swing+'%';
   $('key').value=S.root+12*S.mode;
@@ -302,13 +310,40 @@ const midi=m=>440*2**((m-69)/12);
 const stepLen=()=>60/S.bpm/4;
 function nz(t,type,f,peak,dec,to){const s=ac.createBufferSource();s.buffer=noise;const fl=ac.createBiquadFilter();fl.type=type;fl.frequency.value=f;const g=ac.createGain();env(g,t,.002,peak,dec);s.connect(fl);fl.connect(g);g.connect(to);s.start(t);s.stop(t+dec+.05)}
 const metal=[205.3,304.4,369.6,522.7,540,800];
+let openHat=null,lastKeyF=0;
+function choke(t){if(openHat){openHat.gain.cancelScheduledValues(t);openHat.gain.setTargetAtTime(0.0001,t,.008);openHat=null}}
+function osc(type,f,t,stop,to,gain){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.value=gain;o.connect(g);g.connect(to);o.start(t);o.stop(stop);return o}
+/* FM pair: a sine whose pitch is wobbled by another sine; the wobble amount sets the brightness */
+function fm(t,to,f,ratio,i0,i1,idec,stop){const c=ac.createOscillator(),mo=ac.createOscillator(),mg=ac.createGain();c.frequency.value=f;mo.frequency.value=f*ratio;
+  mg.gain.setValueAtTime(f*i0,t);mg.gain.exponentialRampToValueAtTime(Math.max(1,f*i1),t+idec);mo.connect(mg);mg.connect(c.frequency);c.connect(to);c.start(t);mo.start(t);c.stop(stop);mo.stop(stop)}
+const KEYS=[
+  (t,to,m)=>{[['triangle',1,.22],['square',2,.04]].forEach(([ty,mul,p])=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=midi(m)*mul;env(g,t,.004,p,.5);o.connect(g);g.connect(to);o.start(t);o.stop(t+.6)})},
+  (t,to,m,len)=>{const f=midi(m-12),g=ac.createGain(),end=t+Math.max(len,.5);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(.32,t+.004);g.gain.setTargetAtTime(.12,t+.01,.5);g.gain.setTargetAtTime(0.0001,end,.12);g.connect(to);
+    fm(t,g,f,1,2.4,.25,.5,end+.6);const g2=ac.createGain();g2.gain.value=.25;g2.connect(g);fm(t,g2,f,14,1.2,.01,.06,end+.6)},
+  (t,to,m,len)=>{const f=midi(m-12),g=ac.createGain(),end=t+len;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(.2,t+.006);g.gain.setTargetAtTime(0.0001,end,.02);g.connect(to);
+    [[.5,.5],[1,.6],[1.5,.35],[2,.3],[4,.15]].forEach(([r,a])=>osc('sine',f*r,t,end+.2,g,a*.35));
+    const pg=ac.createGain();pg.connect(g);env(pg,t,.003,.25,.12);osc('sine',f*3,t,t+.2,pg,1)},
+  (t,to,m,len)=>{const f=midi(m),o=ac.createOscillator(),o2=ac.createOscillator(),v=ac.createOscillator(),vg=ac.createGain(),g=ac.createGain(),end=t+len;
+    const from=lastKeyF||f;[o,o2].forEach(x=>{x.frequency.setValueAtTime(from*(x===o2?2:1),t);x.frequency.exponentialRampToValueAtTime(f*(x===o2?2:1),t+.08)});lastKeyF=f;
+    o.type='sine';o2.type='triangle';v.frequency.value=5.6;vg.gain.setValueAtTime(0,t);vg.gain.linearRampToValueAtTime(22,t+.3);v.connect(vg);vg.connect(o.detune);vg.connect(o2.detune);
+    const g2=ac.createGain();g2.gain.value=.15;o2.connect(g2);g2.connect(g);o.connect(g);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(.26,t+.03);g.gain.setTargetAtTime(0.0001,end,.05);g.connect(to);
+    [o,o2,v].forEach(x=>{x.start(t);x.stop(end+.3)})},
+  (t,to,m)=>{const f=midi(m),g=ac.createGain();env(g,t,.002,.25,1.3);g.connect(to);fm(t,g,f,3.5,3,.2,.8,t+1.5);const g2=ac.createGain();g2.gain.value=.3;g2.connect(g);osc('sine',f*2,t,t+1.5,g2,1)},
+  (t,to,m,len)=>{const f=midi(m-12),lp=ac.createBiquadFilter(),g=ac.createGain(),end=t+Math.max(len,.22);lp.type='lowpass';lp.Q.value=2;
+    lp.frequency.setValueAtTime(400,t);lp.frequency.exponentialRampToValueAtTime(3200,t+.06);lp.frequency.exponentialRampToValueAtTime(1500,t+.3);
+    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(.2,t+.02);g.gain.setTargetAtTime(.14,t+.05,.2);g.gain.setTargetAtTime(0.0001,end,.06);lp.connect(g);g.connect(to);
+    [-12,0,12].forEach(c=>{const o=osc('sawtooth',f,t,end+.4,lp,.33);o.detune.value=c});osc('sawtooth',f*2,t,end+.4,lp,.12)},
+  (t,to,m,len)=>{const f=midi(m-24),lp=ac.createBiquadFilter(),g=ac.createGain(),end=t+Math.min(len,stepLen()*1.9);lp.type='lowpass';lp.Q.value=16;
+    lp.frequency.setValueAtTime(3200,t);lp.frequency.exponentialRampToValueAtTime(260,t+.18);
+    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(.28,t+.003);g.gain.setTargetAtTime(0.0001,end,.02);lp.connect(g);g.connect(to);osc('sawtooth',f,t,end+.2,lp,1)}
+];
 const SYN={
   k808(t,to){const o=ac.createOscillator(),g=ac.createGain(),sh=ac.createWaveShaper();sh.curve=curve(2);
     o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(48,t+.09);o.frequency.exponentialRampToValueAtTime(44,t+.8);
     env(g,t,.002,1,1.1);o.connect(sh);sh.connect(g);g.connect(to);nz(t,'highpass',3000,.25,.006,to);o.start(t);o.stop(t+1.2)},
   s808(t,to){[180,330].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;env(g,t,.001,i?.18:.35,i?.06:.11);o.connect(g);g.connect(to);o.start(t);o.stop(t+.2)});
     nz(t,'highpass',1800,.5,.2,to);nz(t+.008,'bandpass',1200,.25,.05,to)},
-  h808(t,to){const bp=ac.createBiquadFilter(),hp=ac.createBiquadFilter(),g=ac.createGain();bp.type='bandpass';bp.frequency.value=10000;hp.type='highpass';hp.frequency.value=7000;
+  h808(t,to){choke(t);const bp=ac.createBiquadFilter(),hp=ac.createBiquadFilter(),g=ac.createGain();bp.type='bandpass';bp.frequency.value=10000;hp.type='highpass';hp.frequency.value=7000;
     env(g,t,.001,.35,.045);bp.connect(hp);hp.connect(g);g.connect(to);
     metal.forEach(f=>{const o=ac.createOscillator();o.type='square';o.frequency.value=f*1.6;o.connect(bp);o.start(t);o.stop(t+.08)})},
   /* 808 bass: a sine sub that drops slightly in pitch and booms until the next note */
@@ -318,6 +353,14 @@ const SYN={
     o2.type='triangle';o2.frequency.value=midi(m+12);g2.gain.value=.12;
     g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(.8,t+.004);g.gain.setTargetAtTime(.45,t+.05,.4);g.gain.setTargetAtTime(0.0001,t+len,.04);
     o.connect(sh);o2.connect(g2);g2.connect(sh);sh.connect(lp);lp.connect(g);g.connect(to);o.start(t);o2.start(t);o.stop(t+len+.3);o2.stop(t+len+.3)},
+  oh808(t,to){choke(t);const bp=ac.createBiquadFilter(),hp=ac.createBiquadFilter(),g=ac.createGain();bp.type='bandpass';bp.frequency.value=10000;hp.type='highpass';hp.frequency.value=7000;
+    env(g,t,.001,.3,.38);bp.connect(hp);hp.connect(g);g.connect(to);openHat=g;
+    metal.forEach(f=>{const o=ac.createOscillator();o.type='square';o.frequency.value=f*1.6;o.connect(bp);o.start(t);o.stop(t+.45)})},
+  ohat(t,to){choke(t);const s=ac.createBufferSource();s.buffer=noise;const f=ac.createBiquadFilter(),g=ac.createGain();f.type='highpass';f.frequency.value=7000;env(g,t,.002,.25,.3);s.connect(f);f.connect(g);g.connect(to);s.start(t);s.stop(t+.4);openHat=g},
+  /* 808 toms: a sine that falls in pitch */
+  tom(t,to,f0,f1,dec){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dec*.6);env(g,t,.002,.8,dec);o.connect(g);g.connect(to);o.start(t);o.stop(t+dec+.1);nz(t,'lowpass',2500,.08,.02,to)},
+  ltom(t,to){SYN.tom(t,to,130,88,.45)},
+  htom(t,to){SYN.tom(t,to,220,165,.32)},
   /* 808 clap: a few quick noise bursts, then a short tail */
   clap(t,to){[0,.011,.022].forEach(d=>nz(t+d,'bandpass',1150,.55,.012,to));nz(t+.03,'bandpass',1100,.45,.17,to)},
   /* 808 cowbell: two square waves through a band-pass, quick drop then a short ring */
@@ -326,12 +369,12 @@ const SYN={
     [540,800].forEach(f=>{const o=ac.createOscillator();o.type='square';o.frequency.value=f;o.connect(bp);o.start(t);o.stop(t+.4)});bp.connect(hp);hp.connect(g);g.connect(to)},
   kick(t,o2){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(160,t);o.frequency.exponentialRampToValueAtTime(42,t+.13);env(g,t,.003,1,.42);o.connect(g);g.connect(o2);o.start(t);o.stop(t+.5)},
   snare(t,to){nz(t,'highpass',1200,.6,.18,to);const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(220,t);o.frequency.exponentialRampToValueAtTime(150,t+.08);env(g,t,.002,.4,.09);o.connect(g);g.connect(to);o.start(t);o.stop(t+.15)},
-  hat(t,to){nz(t,'highpass',7500,.3,.05,to)},
+  hat(t,to){choke(t);nz(t,'highpass',7500,.3,.05,to)},
   bass(t,to,d,len){const m=36+S.root-(S.root>=5?12:0)+sc()[d];const o=ac.createOscillator(),o2=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain();
     o.type='sawtooth';o2.type='square';o.frequency.value=midi(m);o2.frequency.value=midi(m-12);f.type='lowpass';f.Q.value=6;
     f.frequency.setValueAtTime(1400,t);f.frequency.exponentialRampToValueAtTime(220,t+len);env(g,t,.005,.45,len);
     const g2=ac.createGain();g2.gain.value=.4;o2.connect(g2);g2.connect(f);o.connect(f);f.connect(g);g.connect(to);o.start(t);o2.start(t);o.stop(t+len+.1);o2.stop(t+len+.1)},
-  keys(t,to,d){const m=72+S.root-(S.root>=6?12:0)+sc()[d];[['triangle',1,.22],['square',2,.04]].forEach(([ty,mul,p])=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=midi(m)*mul;env(g,t,.004,p,.5);o.connect(g);g.connect(to);o.start(t);o.stop(t+.6)})},
+  keys(t,to,d,len){const m=72+S.root-(S.root>=6?12:0)+sc()[d];KEYS[S.ksnd](t,to,m,len)},
   /* warm chord pad: each chord note is two detuned saws, softened by a low-pass filter, slow swell in and out */
   pad(t,to,d,len){
     const base=48+S.root-(S.root>=7?12:0),f=ac.createBiquadFilter(),g=ac.createGain(),end=t+len;
@@ -373,10 +416,11 @@ function trig(id,t,s,preview){
     if(v<0)return;let len=stepLen()*1.6;
     if(id==='gtr')len=(preview==null?holdLen('gtr',s,4):2)*stepLen()*.96;
     if(id==='pad')len=(preview==null?holdLen('pad',s,16):4)*stepLen();
+    if(id==='keys')len=(preview==null?holdLen('keys',s,4):2)*stepLen()*.95;
     if(id==='bass'&&S.bsnd){len=(preview==null?holdLen('bass',s,16):6)*stepLen();SYN.b808(t,to,v,len)}
     else SYN[id](t,to,v,len);
-  }else{if(!v)return;SYN[S.kit&&{kick:'k808',snare:'s808',hat:'h808'}[id]||id](t,to)}
-  const c=$('c-'+id);setTimeout(()=>{c.classList.add('hit');setTimeout(()=>c.classList.remove('hit'),110)},Math.max(0,(t-ac.currentTime)*1000));
+  }else{if(!v)return;SYN[S.kit&&{kick:'k808',snare:'s808',hat:'h808',ohat:'oh808'}[id]||id](t,to)}
+  const c=$('c-'+g);setTimeout(()=>{c.classList.add('hit');setTimeout(()=>c.classList.remove('hit'),110)},Math.max(0,(t-ac.currentTime)*1000));
 }
 
 /* ---- scheduler ---- */
@@ -384,7 +428,7 @@ let playing=false,timer=null,next=0,step=0,cur=-1;const q=[];
 function tick(){
   while(next<ac.currentTime+.12){
     const sw=step%2?S.swing/100*stepLen()*.5:0;
-    TR.forEach(t=>{if(!S.mute[t.id])trig(t.id,next+sw,step)});
+    TR.forEach(t=>{if(!S.mute[t.id]&&!S.mute[t.g])trig(t.id,next+sw,step)});
     q.push([step,next+sw]);
     next+=stepLen();step=(step+1)%N;
   }
@@ -428,6 +472,7 @@ $('noteu').onclick=()=>{$('note').hidden=true;$('undo').click()};
 $('play').onclick=toggle;
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|SELECT|BUTTON/.test(e.target.tagName)){e.preventDefault();toggle()}});
 grid.addEventListener('click',e=>{
+  const lb=e.target.closest('[data-m]');if(lb){snap();const id=lb.dataset.m;S.mute[id]=!S.mute[id];render();return}
   const c=e.target.closest('.cell');if(!c)return;
   const r=rows()[+c.dataset.r],s=+c.dataset.s;snap();
   if(r.v===null)S[r.tr][s]=S[r.tr][s]?0:1;
@@ -443,7 +488,8 @@ FX.forEach(k=>{$(k).oninput=e=>{S.fx[S.tab][k]=+e.target.value;$(k+'v').textCont
 $('swing').oninput=e=>{S.swing=+e.target.value;$('swv').textContent=S.swing+'%';save()};
 $('swing').onchange=render;
 $('key').onchange=e=>{snap();const v=+e.target.value;S.root=v%12;S.mode=v>=12?1:0;render()};
-$('amp').onchange=e=>{const pk=PICK[S.tab];if(!pk)return;snap();S[pk.k]=+e.target.value;render();if(!playing){audio();const t=ac.currentTime+.02;if(S.tab==='drums'){trig('kick',t,0,1);trig('snare',t+.3,0,1);trig('hat',t+.6,0,1);trig('clap',t+.9,0,1);trig('cow',t+1.2,0,1)}else trig(S.tab,t,0,0)}};
+$('amp').onchange=e=>{const pk=PICK[S.tab];if(!pk)return;snap();S[pk.k]=+e.target.value;render();if(!playing){audio();const t=ac.currentTime+.02;if(S.tab==='drums'){trig('kick',t,0,1);trig('snare',t+.3,0,1);trig('hat',t+.6,0,1);trig('clap',t+.9,0,1);trig('cow',t+1.2,0,1)}
+      else if(S.tab==='keys'){lastKeyF=0;trig('keys',t,0,3);trig('keys',t+.35,0,5)}else trig(S.tab,t,0,0)}};
 $('preset').onchange=e=>{const p=PRESETS[e.target.value];if(p){snap();const t=S.tab;S=fromPreset(p);S.tab=t}e.target.value='';render()};
 $('undo').onclick=()=>{const h=hist.pop();if(h){S=JSON.parse(h);render()}};
 $('clear').onclick=()=>{snap();if(S.tab==='drums')DR.forEach(k=>S[k]=Array(N).fill(0));else S[S.tab]=Array(N).fill(-1);render()};
@@ -455,6 +501,8 @@ $('rand').onclick=()=>{
     S.hat=[...Array(N)].map((_,i)=>i%2===0?(R()<.9?1:0):(R()<.3?1:0));
     const cl=R()<.5;S.clap=[...Array(N)].map((_,i)=>cl&&S.snare[i]?1:0);
     S.cow=[...Array(N)].map((_,i)=>R()<.12?1:0);
+    S.ohat=[...Array(N)].map((_,i)=>i%4===2&&!S.hat[i]&&R()<.3?1:0);
+    const fill=R()<.35;S.htom=[...Array(N)].map((_,i)=>fill&&i===13?1:0);S.ltom=[...Array(N)].map((_,i)=>fill&&i===15?1:0);
   }else if(S.tab==='gtr'){
     S.gtr=[...Array(N)].map((_,i)=>i===0?0:R()<.55?0:R()<.4?1+Math.floor(R()*4):-1);
   }else if(S.tab==='pad'){

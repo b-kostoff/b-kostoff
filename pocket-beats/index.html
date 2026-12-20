@@ -188,7 +188,7 @@ const notes=s=>s.split(' ').map(c=>c==='.'?-1:c.endsWith('p')?+c.slice(0,-1)+8:+
 const PR=[
  ['Hip-hop',"'80s rap (808 drum machine)",{ksnd:5,htom:'0000000000000100',ltom:'0000000000000001',bpm:100,kit:1,bsnd:1,root:4,kick:'1000000100100000',snare:'0000100000001000',clap:'0000100000001000',cow:'0000001000000010',hat:'1010101010101010',bass:'0 . . . . . . 0 . . 0 . . . . .',keys:'. . . . . . . . . . . . 5 . 4 .',fx:{drums:{drive:10},keys:{echo:20}}}],
  ['Hip-hop',"'90s boom bap (East Coast)",{ksnd:1,bpm:90,swing:45,root:5,kick:'1000000110100000',snare:'0000100000001001',hat:'1011101010111010',bass:'0 . . . . . 0 2 . . . . 1 . . .',keys:'. . . . 5 . 4 . . . . . 3 . 2 .',pad:'. . . . . . . . . . . . . . 1 .',vsnd:3,fx:{drums:{drive:15},pad:{echo:15}}}],
- ['Hip-hop',"G-funk (West Coast '90s)",{ksnd:3,ohat:'0000000000000010',bpm:94,kit:1,swing:25,root:9,kick:'1000001000100100',snare:'0000100000001000',clap:'0000100000001000',hat:'1010101010101010',bass:'0 . . 0 . . 3 . 4 . . 3 . 2 0 .',keys:'. . . . . . . 7 . . . . 6 . 5 .',pad:'5 . 4 . 3 . . . . . . . . . . .',vsnd:2,fx:{keys:{phaser:30,echo:30},pad:{phaser:25}}}],
+ ['Hip-hop',"G-funk (West Coast '90s)",{ksnd:3,ohat:'0000000000000010',bpm:94,kit:1,swing:25,root:9,kick:'1000001000100100',snare:'0000100000001000',clap:'0000100000001000',hat:'1010101010101010',bass:'0 . . 0 . . 3 . 4 . . 3 . 2 0 .',keys:'. . . . . . . 7 . . . . 6 . 5 .',pad:'5 . . . 4 . 3 . . . . . . . . .',vsnd:2,fx:{keys:{phaser:30,echo:30},pad:{echo:20}}}],
  ['Hip-hop','Trap (modern, 808s)',{ksnd:4,keys:'. . 7 . . 5 . . . . 6 . . 5 . .',ohat:'0000000000100000',bpm:140,root:1,kit:1,bsnd:1,kick:'1000000100100000',snare:'0000000010000000',clap:'0000000010000000',hat:'1010101010111111',bass:'0 . . . . . . 0 . . 0 . . . 5 .',fx:{bass:{drive:25},pad:{echo:30}}}],
  ['Electronic','House (four on the floor)',{ksnd:2,ohat:'0010001000100010',bpm:122,root:2,kick:'1000100010001000',snare:'0000100000001000',hat:'1000100010001000',bass:'. . 0 . . . 0 . . . 3 . . . 2 .',keys:'7 . . 5 . . 4 . 7 . . 5 . . 3 .',pad:'0 . . . . . . . 2 . . . . . . .',vsnd:1,kit:2,fx:{keys:{phaser:30,echo:20},pad:{phaser:40}}}],
  ['Electronic','Hard techno',{ksnd:6,kit:2,bpm:150,root:5,fx:{drums:{drive:60,phaser:15},bass:{drive:75,phaser:55},keys:{drive:20,phaser:40,echo:45}},kick:'1000100010001000',snare:'0000100000001000',hat:'1011101110111011',bass:'. 0 0 . . 0 0 . . 0 0 . . 0 1 .',keys:'. . 5 . . . 5 . . . . . 7 . 6 .'}],
@@ -417,7 +417,7 @@ function metalHat(t,to,mult,bpF,hpF,peak,dec,open){choke(t);const bp=ac.createBi
 function boom(t,to,f0,f1,fall,peak,dec){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+fall);env(g,t,.002,peak,dec);o.connect(g);g.connect(to);o.start(t);o.stop(t+dec+.1)}
 function tone2(t,to,type,f,peak,dec){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;env(g,t,.001,peak,dec);o.connect(g);g.connect(to);o.start(t);o.stop(t+dec+.05)}
 function click(t,accent){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=accent?1600:1050;env(g,t,.001,accent?.22:.13,.03);o.connect(g);g.connect(master);o.start(t);o.stop(t+.06)}
-const VOW={ee:[270,2290,3010],eh:[530,1840,2480],aa:[730,1090,2440],oh:[570,840,2410],oo:[300,870,2240],uh:[640,1190,2390]},FBW=[70,100,140,250,250],F45=[3300,3750];
+const VOW={ee:[270,2290,3010],eh:[530,1840,2480],aa:[730,1090,2440],oh:[570,840,2410],oo:[300,870,2240],uh:[640,1190,2390]},FBW=[90,120,160,250,300],F45=[3300,3750];
 // vocal tract: five resonators in series (like a speech synthesizer), gliding through vowels at the given times
 function tract(t,src,to,path){let n=src;for(let i=0;i<5;i++){const r=ac.createBiquadFilter();r.type='lowpass';let last=-1;
   path.forEach(([v,dt],j)=>{dt=Math.max(dt,last+.01);last=dt;const f=i<3?VOW[v][i]:F45[i-3],q=20*Math.log10(f/FBW[i]);
@@ -518,33 +518,37 @@ const SYN={
     nz(t,'bandpass',aco?3200:1500,aco?.12:.05,.015,out)},
   /* the Voice track (stored as 'pad' so older songs still load): saw voices shaped into vowels by three band-pass filters */
   pad(t,to,d,len){
-    const m=60+S.root-(S.root>=6?12:0)+sc()[d],f=midi(m),k=S.vsnd,end=t+len;
+    // a man's range (around C3), like a real talkbox player or choir tenor; the choir doubles it an octave up, softer
+    const m=48+S.root-(S.root>=6?12:0)+sc()[d],f=midi(m),k=S.vsnd,end=t+len;
     if(k===3)return SYN.hey(t,to,f,d);
     const tb=k===2,g=ac.createGain(),src=ac.createGain(),stop=end+.8;
-    const vs=tb?[[0,1,1]]:[[-9,1,1],[6,1,1],[0,1,1],[13,1,1],[-4,.5,.8],[8,.5,.8]];
-    vs.forEach(([c,oc,lv])=>{const o=ac.createOscillator();o.type='sawtooth';const st=t+(tb?0:Math.random()*.03);
-      if(tb){const from=lastVoxF||f;o.frequency.setValueAtTime(from,t);o.frequency.exponentialRampToValueAtTime(f,t+.06)}else o.frequency.value=f*oc;
-      o.detune.value=c;
-      [[tb?5.6:5+Math.random()*.8,tb?16:20,.3],[.6+Math.random()*.7,7,0]].forEach(([r,dep,del])=>{const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=r;
-        lg.gain.setValueAtTime(del?0:dep,t);if(del)lg.gain.linearRampToValueAtTime(dep,t+del+.2);l.connect(lg);lg.connect(o.detune);l.start(t);l.stop(stop)});
-      const og=ac.createGain();og.gain.setValueAtTime(0,st);og.gain.linearRampToValueAtTime(lv/vs.length,st+(tb?.015:.25));o.connect(og);og.connect(src);o.start(st);o.stop(stop)});
+    // human unsteadiness: slow random pitch wander shared by the voices
+    const jn=ac.createBufferSource();jn.buffer=noise;jn.loop=true;const jl=ac.createBiquadFilter();jl.type='lowpass';jl.frequency.value=12;const jg=ac.createGain();jg.gain.value=tb?500:350;jn.connect(jl);jl.connect(jg);jn.start(t);jn.stop(stop);
+    const vs=tb?[[0,1,1]]:[[-8,1,1],[7,1,1],[0,1,1],[-5,2,.45],[9,2,.45],[2,2,.45]];
+    vs.forEach(([c,oc,lv])=>{const o=ac.createOscillator();o.type='sawtooth';const st=t+(tb?0:Math.random()*.04),ff=f*oc;
+      // notes slide in: from the last note on the talkbox, otherwise a small scoop up from below
+      const from=tb&&lastVoxF?lastVoxF:ff*.95;o.frequency.setValueAtTime(from,st);o.frequency.exponentialRampToValueAtTime(ff,st+(tb?.11:.16));
+      o.detune.value=c;jg.connect(o.detune);
+      const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=tb?5.2:4.8+Math.random()*.8;lg.gain.setValueAtTime(0,t);lg.gain.setValueAtTime(0,t+.3);lg.gain.linearRampToValueAtTime(tb?24:18,t+.7);l.connect(lg);lg.connect(o.detune);l.start(t);l.stop(stop);
+      const og=ac.createGain();og.gain.setValueAtTime(0,st);og.gain.linearRampToValueAtTime(lv/vs.length,st+(tb?.03:.28));o.connect(og);og.connect(src);o.start(st);o.stop(stop)});
     const n=ac.createBufferSource();n.buffer=noise;n.loop=true;const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=1200;
-    const ng=ac.createGain();ng.gain.value=tb?.04:.1;n.connect(hp);hp.connect(ng);ng.connect(src);n.start(t);n.stop(stop);
+    const ng=ac.createGain();ng.gain.value=tb?.03:.08;n.connect(hp);hp.connect(ng);ng.connect(src);n.start(t);n.stop(stop);
     let path=[[k?'aa':'oo',0]];
-    if(tb){const L=Math.max(len,.15);path=[[['oo',0],['aa',.09],['aa',L-.03],['oo',L+.07]],[['ee',0],['eh',.07],['aa',.17]],[['oo',0],['ee',.1]],[['oo',0],['aa',.09],['oh',L*.8]]][d%4];lastVoxF=f}
+    // talkbox: each note is a syllable, "wah", "yeah", "wee" or "wow", with the mouth moving at a human speed
+    if(tb){const L=Math.max(len,.25);path=[[['oo',0],['aa',.15],['aa',L-.04],['oo',L+.1]],[['ee',0],['eh',.1],['aa',.26]],[['oo',0],['ee',.16]],[['oo',0],['aa',.14],['oh',L*.85]]][d%4];lastVoxF=f}
     tract(t,src,g,path);
-    const pk=tb?.12:k?.13:.32;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(pk,t+(tb?.02:.2));g.gain.setTargetAtTime(0.0001,end,tb?.06:.22);g.connect(to);
+    const pk=tb?.14:k?.2:.46;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(pk,t+(tb?.04:.22));g.gain.setTargetAtTime(0.0001,end,tb?.08:.22);g.connect(to);
   },
   hey(t,to,f,d=0){
     // hype-man ad-libs, one word per row: [vowel path, breath "h", length, pitch start, pitch end, "t" at the end]
     const W=[[[['eh',0],['eh',.08],['ee',.26]],1,.34,1.15,.82,0],[[['ee',0],['eh',.08],['aa',.2]],0,.42,1.08,.74,0],[[['oh',0],['oh',.14],['oo',.3]],1,.34,1.2,.85,0],
       [[['uh',0]],0,.17,1.05,.72,0],[[['oo',0],['aa',.07],['aa',.16]],0,.21,1.12,.88,1]][d%5],[path,hh,L,p0,p1,tt]=W;
-    const out=ac.createGain(),ws=ac.createWaveShaper();ws.curve=curve(2);ws.connect(out);
+    f=200;const out=ac.createGain(),ws=out;
     out.gain.setValueAtTime(0.0001,t);out.gain.exponentialRampToValueAtTime(.6,t+.015);out.gain.setValueAtTime(.6,t+L*.55);out.gain.exponentialRampToValueAtTime(0.0001,t+L);out.connect(to);
-    [[0,1],[.018,.97],[.035,1.03]].forEach(([dt,dn])=>{const st=t+dt,src=ac.createGain(),o=ac.createOscillator(),og=ac.createGain(),on=hh?.04:.005;o.type='sawtooth';
+    [[0,1],[.022,.9],[.04,1.12]].forEach(([dt,dn])=>{const st=t+dt,src=ac.createGain(),o=ac.createOscillator(),og=ac.createGain(),on=hh?.05:.01;o.type='sawtooth';
       o.frequency.setValueAtTime(f*p0*dn,st);o.frequency.exponentialRampToValueAtTime(f*p1*dn,st+L*.85);og.gain.setValueAtTime(0,st);og.gain.setValueAtTime(0,st+on*.7);og.gain.linearRampToValueAtTime(.35,st+on+.02);
       if(tt){og.gain.setValueAtTime(.35,st+L-.04);og.gain.linearRampToValueAtTime(0,st+L-.02)}o.connect(og);og.connect(src);
-      const vg=ac.createGain();vg.gain.value=.2;tract(st,src,vg,path);vg.connect(ws);o.start(st);o.stop(t+L+.05);
+      const vg=ac.createGain();vg.gain.value=.32;tract(st,src,vg,path);vg.connect(ws);o.start(st);o.stop(t+L+.05);
       if(hh){const n=ac.createBufferSource();n.buffer=noise;const ng=ac.createGain();ng.gain.setValueAtTime(.0001,st);ng.gain.linearRampToValueAtTime(.6,st+.01);ng.gain.exponentialRampToValueAtTime(.01,st+.08);n.connect(ng);ng.connect(src);n.start(st);n.stop(st+.1)}
       if(tt){const n=ac.createBufferSource();n.buffer=noise;const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=3000;const ng=ac.createGain();ng.gain.setValueAtTime(.0001,st+L-.015);ng.gain.linearRampToValueAtTime(.25,st+L-.01);ng.gain.exponentialRampToValueAtTime(.005,st+L+.04);n.connect(hp);hp.connect(ng);ng.connect(out);n.start(st+L-.02);n.stop(st+L+.05)}});
   },
@@ -603,7 +607,7 @@ function trig(id,t,s,preview,pt=P()){
   if(PITCH.includes(id)){
     if(v<0)return;let len=stepLen()*1.6;
     if(id==='gtr')len=(preview==null?holdLen(pt,'gtr',s,4):2)*stepLen()*.96;
-    if(id==='pad')len=(preview==null?holdLen(pt,'pad',s,S.vsnd===2?4:16):4)*stepLen()*.97;
+    if(id==='pad')len=(preview==null?holdLen(pt,'pad',s,S.vsnd===2?8:16):4)*stepLen()*.97;
     if(id==='keys')len=(preview==null?holdLen(pt,'keys',s,S.ksnd===9?16:4):2)*stepLen()*.95;
     if(id==='bass'&&S.bsnd===1){len=(preview==null?holdLen(pt,'bass',s,16):6)*stepLen();SYN.b808(t,to,v,len)}
     else if(id==='bass'&&S.bsnd>1){len=(preview==null?holdLen(pt,'bass',s,4):2)*stepLen()*.95;SYN.bassX(t,to,v,len,S.bsnd)}

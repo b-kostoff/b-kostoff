@@ -10,7 +10,7 @@ A simple phone-friendly music maker: a step sequencer with drums, bass, keys, gu
 - Bass: synth, 808, upright (jazz), electric fingers, electric pick.
 - Keys: soft synth, electric piano, organ, G-funk lead, music box bell, synth brass, acid, grand piano, clav, strings.
 - Guitar: power chords, full chords or single notes; open or palm-muted; amps Crunch, High gain, Scooped groove metal (Dimebag-style), Clean jazz and Acoustic.
-- Voice: choir ooh, choir aah, talkbox (G-funk) and a "hey!" shout chop.
+- Voice: choir ooh, choir aah, a talkbox that sings "wah", "yeah" and "wee", and a hip-hop hype man shouting "hey!", "yeah!", "ho!", "uh!" and "what!" (one word per row).
 - Everything stays in the key you pick (any major or minor key), so anything you tap fits.
 - Presets by genre: hip-hop, electronic, rock and metal, acoustic and jazz, soul, funk and reggae.
 - Share: the Share button makes a link that holds the whole song; paste a friend's link or code to load theirs.

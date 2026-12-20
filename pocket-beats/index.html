@@ -417,8 +417,10 @@ function metalHat(t,to,mult,bpF,hpF,peak,dec,open){choke(t);const bp=ac.createBi
 function boom(t,to,f0,f1,fall,peak,dec){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+fall);env(g,t,.002,peak,dec);o.connect(g);g.connect(to);o.start(t);o.stop(t+dec+.1)}
 function tone2(t,to,type,f,peak,dec){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;env(g,t,.001,peak,dec);o.connect(g);g.connect(to);o.start(t);o.stop(t+dec+.05)}
 function click(t,accent){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=accent?1600:1050;env(g,t,.001,accent?.22:.13,.03);o.connect(g);g.connect(master);o.start(t);o.stop(t+.06)}
-const VOW={oo:[330,750,2400],aa:[780,1150,2800],eh:[520,1750,2550]};
-function formants(t,src,to,v0,v1,glide,q){VOW[v0].forEach((f0,i)=>{const bp=ac.createBiquadFilter();bp.type='bandpass';bp.Q.value=q;bp.frequency.setValueAtTime(f0,t);if(v1)bp.frequency.linearRampToValueAtTime(VOW[v1][i],t+glide);const g=ac.createGain();g.gain.value=[1,.55,.3][i]*q/4;src.connect(bp);bp.connect(g);g.connect(to)})}
+const VOW={oo:[[300,1,60],[870,.6,90],[2240,.12,120]],aa:[[730,1,90],[1090,.6,110],[2440,.25,140]],eh:[[530,1,70],[1840,.5,100],[2480,.3,130]],ee:[[270,1,60],[2290,.4,100],[3010,.3,140]]};
+function formants(t,src,to,v0,v1,glide,mk=1){VOW[v0].forEach(([f0,a,bw],i)=>{const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.setValueAtTime(f0,t);bp.Q.setValueAtTime(f0/bw,t);
+  if(v1){const [f1,,bw1]=VOW[v1][i];bp.frequency.linearRampToValueAtTime(f1,t+glide);bp.Q.linearRampToValueAtTime(f1/bw1,t+glide)}
+  const g=ac.createGain();g.gain.value=a*mk*Math.sqrt(f0/bw);src.connect(bp);bp.connect(g);g.connect(to)})}
 const KITMAP=[{},{kick:'k808',snare:'s808',hat:'h808',ohat:'oh808'},{kick:'k909',snare:'s909',hat:'h909',ohat:'oh909'},{kick:'krock',snare:'srock',hat:'hrock',ohat:'ohrock'},{kick:'kjazz',snare:'sjazz',hat:'ride',ohat:'bell'}];
 function choke(t){if(openHat){openHat.gain.cancelScheduledValues(t);openHat.gain.setTargetAtTime(0.0001,t,.008);openHat=null}}
 function osc(type,f,t,stop,to,gain){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.value=gain;o.connect(g);g.connect(to);o.start(t);o.stop(stop);return o}
@@ -515,17 +517,26 @@ const SYN={
   /* the Voice track (stored as 'pad' so older songs still load): saw voices shaped into vowels by three band-pass filters */
   pad(t,to,d,len){
     const m=60+S.root-(S.root>=6?12:0)+sc()[d],f=midi(m),k=S.vsnd,end=t+len;
-    if(k===3){const o=ac.createOscillator(),src=ac.createGain();o.type='sawtooth';o.frequency.setValueAtTime(f*1.25,t);o.frequency.exponentialRampToValueAtTime(f*.85,t+.2);o.connect(src);
-      const n=ac.createBufferSource();n.buffer=noise;const ng=ac.createGain();ng.gain.value=.5;n.connect(ng);ng.connect(src);
-      const g=ac.createGain();env(g,t,.01,.9,.22);formants(t,src,g,'eh','aa',.15,7);g.connect(to);o.start(t);o.stop(t+.35);n.start(t);n.stop(t+.35);return}
-    const g=ac.createGain(),src=ac.createGain(),voices=k===2?[0]:[-11,0,11],v=ac.createOscillator(),vg=ac.createGain();
-    v.frequency.value=k===2?5.5:4.8;vg.gain.setValueAtTime(0,t);vg.gain.linearRampToValueAtTime(k===2?18:14,t+.35);v.connect(vg);v.start(t);v.stop(end+.6);
-    voices.forEach(c=>{const o=ac.createOscillator();o.type=k===2?'square':'sawtooth';
-      if(k===2){const from=lastVoxF||f;o.frequency.setValueAtTime(from,t);o.frequency.exponentialRampToValueAtTime(f,t+.07)}else o.frequency.value=f;
-      o.detune.value=c;vg.connect(o.detune);const og=ac.createGain();og.gain.value=1/voices.length;o.connect(og);og.connect(src);o.start(t);o.stop(end+.6)});
-    if(k===2)lastVoxF=f;
-    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(k===2?.5:.68,t+(k===2?.02:.14));g.gain.setTargetAtTime(0.0001,end,k===2?.05:.18);g.connect(to);
-    if(k===2)formants(t,src,g,'oo','aa',.12,9);else formants(t,src,g,k?'aa':'oo',null,0,9);
+    if(k===3)return SYN.hey(t,to,f);
+    const g=ac.createGain(),src=ac.createGain(),lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=k===2?3500:4500;src.connect(lp);
+    const tb=k===2,voices=tb?[[0,1]]:[[-14,1],[9,1],[0,1],[-5,.6],[12,.6]],stop=end+.8;
+    voices.forEach(([c,lv],i)=>{const o=ac.createOscillator();o.type='sawtooth';const st=t+(tb?0:i*.012);
+      const oct=!tb&&i>=3?.5:1;
+      if(tb){const from=lastVoxF||f;o.frequency.setValueAtTime(from,t);o.frequency.exponentialRampToValueAtTime(f,t+.08)}else o.frequency.value=f*oct;
+      o.detune.value=c;const v=ac.createOscillator(),vg=ac.createGain();v.frequency.value=tb?5.5:4.3+i*.37;vg.gain.setValueAtTime(0,t);vg.gain.linearRampToValueAtTime(tb?20:11,t+.4);v.connect(vg);vg.connect(o.detune);v.start(t);v.stop(stop);
+      const og=ac.createGain();og.gain.value=lv/voices.length;o.connect(og);og.connect(src);o.start(st);o.stop(stop)});
+    if(!tb){const n=ac.createBufferSource();n.buffer=noise;n.loop=true;const ng=ac.createGain();ng.gain.value=.06;n.connect(ng);ng.connect(src);n.start(t);n.stop(stop)}
+    if(tb)lastVoxF=f;
+    const pk=tb?.7:k?1:.75;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(pk,t+(tb?.025:.2));g.gain.setTargetAtTime(0.0001,end,tb?.05:.22);g.connect(to);
+    if(tb)formants(t,lp,g,'oo','aa',.13);else formants(t,lp,g,k?'aa':'oo',null,0);
+  },
+  hey(t,to,f){
+    const out=ac.createGain(),ws=ac.createWaveShaper();ws.curve=curve(3);ws.connect(out);
+    out.gain.setValueAtTime(0.0001,t);out.gain.exponentialRampToValueAtTime(.7,t+.02);out.gain.setValueAtTime(.7,t+.16);out.gain.exponentialRampToValueAtTime(0.0001,t+.32);out.connect(to);
+    [[0,1],[.018,.97],[.035,1.03]].forEach(([dt,dn])=>{const st=t+dt,src=ac.createGain(),o=ac.createOscillator(),og=ac.createGain();o.type='sawtooth';
+      o.frequency.setValueAtTime(f*1.15*dn,st);o.frequency.exponentialRampToValueAtTime(f*.82*dn,st+.28);og.gain.setValueAtTime(0,st);og.gain.linearRampToValueAtTime(.35,st+.04);o.connect(og);og.connect(src);
+      const n=ac.createBufferSource();n.buffer=noise;const ng=ac.createGain();ng.gain.setValueAtTime(.5,st);ng.gain.exponentialRampToValueAtTime(.01,st+.06);n.connect(ng);ng.connect(src);
+      const vg=ac.createGain();vg.gain.value=.5;formants(st,src,vg,'eh','ee',.22);vg.connect(ws);o.start(st);o.stop(t+.34);n.start(st);n.stop(st+.08)});
   },
   /* 808 toms: a sine that falls in pitch */
   tom(t,to,f0,f1,dec){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dec*.6);env(g,t,.002,.8,dec);o.connect(g);g.connect(to);o.start(t);o.stop(t+dec+.1);nz(t,'lowpass',2500,.08,.02,to)},

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pocket beats</title>
-<meta name="claude:search" content="A phone-friendly music maker and step sequencer: drums with 808, 909, rock and jazz kits, bass, keys with piano, organ, clav and synths, a voice track with choir, talkbox and hip-hop hype man ad-libs, and a guitar playing power chords, full chords or single notes through metal, clean jazz or acoustic tones. Tap squares, press play, chain patterns into a song, set volume and effects per instrument, use a metronome and tap tempo, try genre presets and share songs as links. Looks like a colourful hardware groovebox.">
+<meta name="claude:search" content="A phone-friendly music maker and step sequencer: drums with 808, 909, rock and jazz kits, bass, keys with piano, organ, clav and synths, a voice track with choir, talkbox, hip-hop hype man ad-libs or your own recorded voice played as a sampler, and a guitar playing power chords, full chords or single notes through metal, clean jazz or acoustic tones. Tap squares, press play, chain patterns into a song, set volume and effects per instrument, use a metronome and tap tempo, try genre presets and share songs as links. Looks like a colourful hardware groovebox.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -63,6 +63,7 @@ button.lab{color:var(--ink)}button.lab.m{opacity:.4;text-decoration:line-through
 .line button{height:44px;border-radius:10px;border:0;background:var(--ink);color:var(--box);padding:0 14px;font-weight:700;flex:none}
 #note{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--snare);color:#15161c;font-weight:700;display:flex;gap:10px;align-items:center;justify-content:space-between}
 #note button{border:0;background:#15161c;color:#fff;border-radius:10px;height:40px;padding:0 12px;font-weight:700}
+#recw{flex:1 1 100%;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--dim)}#rec{height:44px;border:0;border-radius:10px;background:#d92340;color:#fff;font-weight:700;padding:0 14px;flex:none}#rec.on{animation:blink 1s infinite}@keyframes blink{50%{opacity:.55}}
 #ampw,#ampw2{flex:1 1 100%;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--dim)}#ampw select,#ampw2 select{flex:1;background:var(--off)}
 [hidden]{display:none!important}
 .tt{display:flex;gap:6px;flex:1 1 200px}.tt .sbtn{height:44px;font-size:15px;padding:0 10px}#metro[aria-pressed=true]{background:var(--snare);color:#15161c}
@@ -128,6 +129,7 @@ footer{color:#fff;opacity:.85;font-size:14px;margin-top:14px;text-align:center}
   <div class="top fx">
     <h2 id="fxl">Drums effects</h2>
     <label id="ampw" for="amp"><span id="ampl">Kit</span> <select id="amp"></select></label>
+    <div id="recw" hidden><button id="rec" type="button">● Record</button><span id="recl">Sing or say a short sound (up to 2.5 s). Each row plays it at a different note.</span></div>
     <label id="ampw2" for="amp2" hidden><span id="ampl2">Chords</span> <select id="amp2"></select></label>
     <label class="knob" for="drive">Drive <b id="drivev">0%</b><input id="drive" type="range" min="0" max="100" value="0"></label>
     <label class="knob" for="phaser">Phaser <b id="phaserv">0%</b><input id="phaser" type="range" min="0" max="100" value="0"></label>
@@ -172,7 +174,7 @@ const AMPS=[
 ];
 const KITS=['Standard','808 drum machine','909 drum machine','Rock kit','Jazz kit (brushes and ride)'],BSND=['Synth bass','808 bass (long sub boom)','Upright (jazz)','Electric (fingers)','Electric (pick, rock)'];
 const KSND=['Soft synth','Electric piano','Organ','Whiny lead (G-funk)','Music box bell','Synth brass','Acid (303-style)','Grand piano','Clav (funk)','Strings'];
-const VOX=['Choir ooh','Choir aah','Talkbox (G-funk)','Hype man (hey! yeah! ho!)'],GSTY=['Power chords','Full chords','Single notes'];
+const VOX=['Choir ooh','Choir aah','Talkbox (G-funk)','Hype man (hey! yeah! ho!)','My voice (record it)'],GSTY=['Power chords','Full chords','Single notes'];
 const PICK={drums:{l:'Kit',k:'kit',o:KITS},bass:{l:'Sound',k:'bsnd',o:BSND},keys:{l:'Sound',k:'ksnd',o:KSND},gtr:{l:'Amp',k:'gtone',o:AMPS.map(a=>a.name)},pad:{l:'Sound',k:'vsnd',o:VOX}};
 const PICK2={gtr:{l:'Chords',k:'gsty',o:GSTY}};
 const sc=()=>PENT[S.mode?'maj':'min'],dia=()=>DIA[S.mode?'maj':'min'];
@@ -312,7 +314,7 @@ function rows(){
   return [7,6,5,4,3,2,1,0].map(d=>({tr:S.tab,label:NAMES[(S.root+sc()[d])%12]+(S.tab==='gtr'&&S.gsty===0?'5':''),v:d}));
 }
 function on(r,s){const a=P()[r.tr];return r.v===null?!!a[s]:a[s]>=0&&a[s]%8===r.v}
-function showFx(){const f=S.fx[S.tab];FXK.forEach(k=>{$(k).value=f[k];$(k+'v').textContent=f[k]+'%'});$('fxl').textContent=GNAME[S.tab]+' effects';const pk=PICK[S.tab];$('ampw').hidden=!pk;if(pk){$('ampl').textContent=pk.l;$('amp').innerHTML=pk.o.map((n,i)=>`<option value="${i}">${n}</option>`).join('');$('amp').value=S[pk.k]}
+function showFx(){const f=S.fx[S.tab];FXK.forEach(k=>{$(k).value=f[k];$(k+'v').textContent=f[k]+'%'});$('fxl').textContent=GNAME[S.tab]+' effects';const pk=PICK[S.tab];$('ampw').hidden=!pk;$('recw').hidden=!(S.tab==='pad'&&S.vsnd===4);if(!$('recw').hidden&&!recSt)$('recl').textContent=voxMsg();if(pk){$('ampl').textContent=pk.l;$('amp').innerHTML=pk.o.map((n,i)=>`<option value="${i}">${n}</option>`).join('');$('amp').value=S[pk.k]}
   const p2=PICK2[S.tab];$('ampw2').hidden=!p2;if(p2){$('ampl2').textContent=p2.l;$('amp2').innerHTML=p2.o.map((n,i)=>`<option value="${i}">${n}</option>`).join('');$('amp2').value=S[p2.k]}
   $('metro').setAttribute('aria-pressed',!!S.metro)}
 function render(){
@@ -394,6 +396,7 @@ function audio(){
     master=ac.createGain();master.gain.value=.75;comp.connect(master);master.connect(ac.destination);
     GROUPS.forEach(g=>bus[g]=chain(comp));
     noise=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+    loadVox();
     applyFx();
   }
   if(ac.state!=='running')ac.resume().catch(()=>{});
@@ -405,6 +408,38 @@ const stepLen=()=>60/S.bpm/4;
 function nz(t,type,f,peak,dec,to){const s=ac.createBufferSource();s.buffer=noise;const fl=ac.createBiquadFilter();fl.type=type;fl.frequency.value=f;const g=ac.createGain();env(g,t,.002,peak,dec);s.connect(fl);fl.connect(g);g.connect(to);s.start(t);s.stop(t+dec+.05)}
 const metal=[205.3,304.4,369.6,522.7,540,800];
 let openHat=null,lastKeyF=0,lastVoxF=0;
+// ---- My voice: record a short sound with the mic and play it like a sampler ----
+let myVox=null,myVoxF=0,recSt=null,voxG=null;const VKEY='pocketbeats-voice';
+const NOTE=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+function voxMsg(){let f=myVoxF;if(!myVox){try{const v=JSON.parse(localStorage.getItem(VKEY));if(v&&v.d)f=v.f||0;else f=-1}catch(e){f=-1}}
+  if(f<0)return 'No recording yet: tap Record and sing or say a short sound (up to 2.5 s). Until then this plays the talkbox.';
+  return f?`Recorded a sung note near ${NOTE[Math.round(69+12*Math.log2(f/440))%12]}. It's tuned to your key: each row plays it at a different note. Tap Record to redo it.`:'Recorded. Row 1 plays it as recorded, higher rows play it higher. Tap Record to redo it.'}
+function detectPitch(d,sr){const w=Math.round(sr*.04),hop=Math.round(sr*.02);let mx=0;const fr=[];for(let i=0;i+w<d.length;i+=hop){let e=0;for(let j=0;j<w;j++)e+=d[i+j]*d[i+j];fr.push([i,e]);if(e>mx)mx=e}
+  const lo=Math.floor(sr/1000),hi=Math.floor(sr/70),ps=[];let n=0;
+  fr.forEach(([i,e])=>{if(e<mx*.25)return;n++;let best=0,bk=0;for(let k=lo;k<=hi;k++){let c=0;for(let j=0;j<w;j++)c+=d[i+j]*d[i+j+k]||0;if(c>best){best=c;bk=k}}if(best/e>.6)ps.push(sr/bk)});
+  if(!n||ps.length<Math.max(3,n*.5))return 0;ps.sort((a,b)=>a-b);return ps[ps.length>>1]}
+async function prepVox(buf){const sr=22050,len=Math.max(1,Math.ceil(buf.duration*sr)),oc=new OfflineAudioContext(1,len,sr),bs=oc.createBufferSource();bs.buffer=buf;bs.connect(oc.destination);bs.start();
+  const r=await oc.startRendering(),d=r.getChannelData(0);let pk=0;for(const v of d)pk=Math.max(pk,Math.abs(v));if(pk<.003)return null;
+  const th=pk*.1;let a=0,b=d.length-1;while(a<b&&Math.abs(d[a])<th)a++;while(b>a&&Math.abs(d[b])<th*.5)b--;a=Math.max(0,a-Math.round(sr*.01));b=Math.min(d.length,b+Math.round(sr*.05));
+  const out=new AudioBuffer({length:Math.max(1,b-a),sampleRate:sr,numberOfChannels:1}),o=out.getChannelData(0),fi=Math.round(sr*.004),fo=Math.round(sr*.03);
+  for(let i=0;i<o.length;i++){let v=d[a+i]/pk*.9;if(i<fi)v*=i/fi;if(o.length-i<fo)v*=(o.length-i)/fo;o[i]=v}return out}
+function storeVox(){try{if(!myVox){localStorage.removeItem(VKEY);return}const d=myVox.getChannelData(0),b=new Uint8Array(d.length*2);for(let i=0;i<d.length;i++){const v=Math.round(Math.max(-1,Math.min(1,d[i]))*32767);b[2*i]=v&255;b[2*i+1]=(v>>8)&255}
+  let t='';for(let i=0;i<b.length;i+=8192)t+=String.fromCharCode.apply(null,b.subarray(i,i+8192));localStorage.setItem(VKEY,JSON.stringify({f:myVoxF,sr:myVox.sampleRate,d:btoa(t)}))}catch(e){}}
+function loadVox(){try{const v=JSON.parse(localStorage.getItem(VKEY));if(!v)return;const t=atob(v.d),n=t.length>>1;if(!n)return;const b=ac.createBuffer(1,n,v.sr),d=b.getChannelData(0);
+  for(let i=0;i<n;i++){let x=t.charCodeAt(2*i)|t.charCodeAt(2*i+1)<<8;if(x>32767)x-=65536;d[i]=x/32767}myVox=b;myVoxF=v.f||0}catch(e){}}
+async function recVoice(){
+  if(recSt){recSt.stop();return}
+  audio();if(ac.state!=='running')ac.resume();
+  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){$('recl').textContent="This browser can't record here. Try the GitHub link in Chrome or Safari.";return}
+  let st;try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false}})}catch(e){$('recl').textContent='The microphone is blocked. Allow mic access for this page (or open the GitHub link) and try again.';return}
+  const mr=new MediaRecorder(st),ch=[];recSt=mr;mr.ondataavailable=e=>{if(e.data.size)ch.push(e.data)};
+  mr.onstop=async()=>{st.getTracks().forEach(x=>x.stop());recSt=null;$('rec').textContent='● Record';$('rec').classList.remove('on');
+    try{const raw=await ac.decodeAudioData(await new Blob(ch,{type:mr.mimeType}).arrayBuffer()),b=await prepVox(raw);
+      if(!b){$('recl').textContent="That was silent. Check the mic isn't muted and try again.";return}
+      myVox=b;myVoxF=detectPitch(b.getChannelData(0),b.sampleRate);storeVox();$('recl').textContent=voxMsg();
+      if(!playing){const t=ac.currentTime+.05;trig('pad',t,0,0);trig('pad',t+.7,0,2);trig('pad',t+1.4,0,4)}}
+    catch(e){$('recl').textContent="Couldn't read that recording. Try again."}};
+  mr.start();$('rec').textContent='■ Stop';$('rec').classList.add('on');$('recl').textContent='Recording… tap Stop when done.';setTimeout(()=>{if(recSt===mr)mr.stop()},2500)}
 /* plucked string: a stack of harmonics, the higher ones dying away faster (guitar, upright bass, piano) */
 function pluck(t,to,f,dur,o){
   const g=ac.createGain();g.gain.setValueAtTime(1,t);g.gain.setTargetAtTime(0.0001,t+dur,.03);g.connect(to);
@@ -519,7 +554,8 @@ const SYN={
   /* the Voice track (stored as 'pad' so older songs still load): saw voices shaped into vowels by three band-pass filters */
   pad(t,to,d,len){
     // a man's range (around C3), like a real talkbox player or choir tenor; the choir doubles it an octave up, softer
-    const m=48+S.root-(S.root>=6?12:0)+sc()[d],f=midi(m),k=S.vsnd,end=t+len;
+    const m=48+S.root-(S.root>=6?12:0)+sc()[d],f=midi(m),end=t+len;let k=S.vsnd;
+    if(k===4){if(myVox)return SYN.mine(t,to,d,len);k=2}
     if(k===3)return SYN.hey(t,to,f,d);
     const tb=k===2,g=ac.createGain(),src=ac.createGain(),stop=end+.8;
     // human unsteadiness: slow random pitch wander shared by the voices
@@ -538,6 +574,15 @@ const SYN={
     if(tb){const L=Math.max(len,.25);path=[[['oo',0],['aa',.15],['aa',L-.04],['oo',L+.1]],[['ee',0],['eh',.1],['aa',.26]],[['oo',0],['ee',.16]],[['oo',0],['aa',.14],['oh',L*.85]]][d%4];lastVoxF=f}
     tract(t,src,g,path);
     const pk=tb?.14:k?.2:.46;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(pk,t+(tb?.04:.22));g.gain.setTargetAtTime(0.0001,end,tb?.08:.22);g.connect(to);
+  },
+  mine(t,to,d,len){
+    // sung recordings are tuned so row 1 is the key's root (nearest octave); spoken ones play as recorded on row 1
+    let r=Math.pow(2,sc()[d]/12);
+    if(myVoxF){const m0=48+S.root-(S.root>=6?12:0),md=69+12*Math.log2(myVoxF/440),base=m0+12*Math.round((md-m0)/12);r=midi(base+sc()[d])/myVoxF}
+    r=Math.min(4,Math.max(.25,r));
+    if(voxG){voxG.gain.cancelScheduledValues(t);voxG.gain.setTargetAtTime(0.0001,t,.015)}
+    const b=ac.createBufferSource(),g=ac.createGain(),dur=myVox.duration/r,end=t+Math.min(len,dur);b.buffer=myVox;b.playbackRate.value=r;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.7,t+.005);g.gain.setTargetAtTime(0.0001,end,.06);b.connect(g);g.connect(to);b.start(t);b.stop(Math.min(t+dur,end+.5)+.01);voxG=g;
   },
   hey(t,to,f,d=0){
     // hype-man ad-libs, one word per row: [vowel path, breath "h", length, pitch start, pitch end, "t" at the end]
@@ -701,6 +746,7 @@ FXK.forEach(k=>{$(k).oninput=e=>{S.fx[S.tab][k]=+e.target.value;$(k+'v').textCon
 $('swing').oninput=e=>{S.swing=+e.target.value;$('swv').textContent=S.swing+'%';save()};
 $('swing').onchange=render;
 $('key').onchange=e=>{snap();const v=+e.target.value;S.root=v%12;S.mode=v>=12?1:0;render()};
+$('rec').onclick=recVoice;
 $('amp').onchange=e=>{const pk=PICK[S.tab];if(!pk)return;snap();S[pk.k]=+e.target.value;render();if(!playing){audio();const t=ac.currentTime+.02;if(S.tab==='drums'){trig('kick',t,0,1);trig('snare',t+.3,0,1);trig('hat',t+.6,0,1);trig('clap',t+.9,0,1);trig('cow',t+1.2,0,1)}
       else if(S.tab==='keys'){lastKeyF=0;trig('keys',t,0,3);trig('keys',t+.35,0,5)}else if(S.tab==='pad'){lastVoxF=0;trig('pad',t,0,3);trig('pad',t+.5,0,5)}else trig(S.tab,t,0,0)}};
 $('amp2').onchange=e=>{const pk=PICK2[S.tab];if(!pk)return;snap();S[pk.k]=+e.target.value;render();if(!playing){audio();trig('gtr',ac.currentTime+.02,0,0)}};

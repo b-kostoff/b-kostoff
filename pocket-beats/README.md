@@ -12,7 +12,8 @@ A simple phone-friendly music maker: a step sequencer with drums, bass, keys, gu
 - Guitar: power chords, full chords or single notes; open or palm-muted; amps Crunch, High gain, Scooped groove metal (Dimebag-style), Clean jazz and Acoustic.
 - Voice: choir ooh, choir aah, a talkbox that sings "wah", "yeah" and "wee", and a hip-hop hype man shouting "hey!", "yeah!", "ho!", "uh!" and "what!" (one word per row).
 - My voice: record your own voice on the Voice tab. "My voice: melody" plays one recording at a different note on each row (a sung note is tuned to your key). Recordings can be up to 6 seconds; a thin line under Record shows the time left. "My voice: chops" holds up to 8 recordings, one per row, played as recorded: say "hey!" into V1, "what!" into V2 and so on.
-- My songs: tap Share, name the song and tap Save. Songs are saved on your phone together with your voice recordings. Send turns a saved song into a small file you can text to a friend; they tap Share, then Open a song file, and get your voice too (share links can't carry audio).
+- My songs: tap Save & share, name the song and tap Save. Songs are saved on your phone together with your voice recordings. Send turns a saved song into a small file you can text to a friend; they tap Save & share, then Open a song file, and get your voice too (share links can't carry audio).
+- Download audio: in Save & share, Download WAV saves the song as a stereo WAV file (44.1 kHz, 16-bit), ready for YouTube, SoundCloud or a Spotify distributor. With Song mode on you get the whole song; otherwise the current pattern 4 times. Muted tracks are left out.
 - Everything stays in the key you pick (any major or minor key), so anything you tap fits.
 - Presets by genre: hip-hop, electronic, rock and metal, acoustic and jazz, soul, funk and reggae.
 - Share: the Share button makes a link that holds the whole song; paste a friend's link or code to load theirs.

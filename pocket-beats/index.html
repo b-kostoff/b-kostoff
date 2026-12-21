@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pocket beats</title>
-<meta name="claude:search" content="A phone-friendly music maker and step sequencer: drums with 808, 909, rock and jazz kits, bass, keys with piano, organ, clav and synths, a voice track with choir, talkbox, hip-hop hype man ad-libs or your own recorded voice played as a sampler, and a guitar playing power chords, full chords or single notes through metal, clean jazz or acoustic tones. Tap squares, press play, chain patterns into a song, set volume and effects per instrument, use a metronome and tap tempo, try genre presets and share songs as links. Looks like a colourful hardware groovebox.">
+<meta name="claude:search" content="A phone-friendly music maker and step sequencer: drums with 808, 909, rock and jazz kits, bass, keys, guitar with metal, jazz or acoustic tones, and a voice track with choir, talkbox, hype man ad-libs or your own recorded voice (a sung melody or up to 8 vocal chops). Tap squares, press play, chain patterns into a song, mix and add effects per instrument, use a metronome and tap tempo, try genre presets, save songs on your phone and share them as links or song files.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -58,12 +58,12 @@ button.lab{color:var(--ink)}button.lab.m{opacity:.4;text-decoration:line-through
 .bot button:active{filter:brightness(.92)}
 [hidden]{display:none!important}
 #share{margin-top:14px;background:var(--well);border-radius:14px;padding:12px;display:grid;gap:8px}
-#share h2{margin:0;font-size:16px}#share p{margin:0;font-size:14px;color:var(--dim)}
+#share h2{margin:0;font-size:16px}#slist{display:grid;gap:6px}.song{display:flex;align-items:center;gap:6px;background:var(--off);border-radius:10px;padding:6px 6px 6px 10px}.song b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}.song small{display:block;white-space:normal;font-weight:400;color:var(--dim);font-size:12px}.song button{height:36px;border:0;border-radius:8px;background:var(--beat);font-weight:700;padding:0 9px;flex:none}#sopen{flex:1}#share p{margin:0;font-size:14px;color:var(--dim)}
 .line{display:flex;gap:8px}.line input{flex:1;height:44px;border-radius:10px;border:0;background:var(--off);padding:0 10px;font-size:16px}
 .line button{height:44px;border-radius:10px;border:0;background:var(--ink);color:var(--box);padding:0 14px;font-weight:700;flex:none}
 #note{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--snare);color:#15161c;font-weight:700;display:flex;gap:10px;align-items:center;justify-content:space-between}
 #note button{border:0;background:#15161c;color:#fff;border-radius:10px;height:40px;padding:0 12px;font-weight:700}
-#recw{flex:1 1 100%;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--dim)}#rec{height:44px;border:0;border-radius:10px;background:#d92340;color:#fff;font-weight:700;padding:0 14px;flex:none}#rec.on{animation:blink 1s infinite}@keyframes blink{50%{opacity:.55}}
+#recw{flex:1 1 100%;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--dim)}#rec{height:44px;border:0;border-radius:10px;background:#d92340;color:#fff;font-weight:700;padding:0 14px;flex:none}#rec.on{animation:blink 1s infinite}#rslot{height:44px;border-radius:10px;border:0;background:var(--off);font-weight:700;padding:0 6px;flex:none}@keyframes blink{50%{opacity:.55}}
 #ampw,#ampw2{flex:1 1 100%;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--dim)}#ampw select,#ampw2 select{flex:1;background:var(--off)}
 [hidden]{display:none!important}
 .tt{display:flex;gap:6px;flex:1 1 200px}.tt .sbtn{height:44px;font-size:15px;padding:0 10px}#metro[aria-pressed=true]{background:var(--snare);color:#15161c}
@@ -129,7 +129,7 @@ footer{color:#fff;opacity:.85;font-size:14px;margin-top:14px;text-align:center}
   <div class="top fx">
     <h2 id="fxl">Drums effects</h2>
     <label id="ampw" for="amp"><span id="ampl">Kit</span> <select id="amp"></select></label>
-    <div id="recw" hidden><button id="rec" type="button">● Record</button><span id="recl">Sing or say a short sound (up to 2.5 s). Each row plays it at a different note.</span></div>
+    <div id="recw" hidden><select id="rslot" aria-label="Record into"><option value="0">V1</option><option value="1">V2</option><option value="2">V3</option><option value="3">V4</option><option value="4">V5</option><option value="5">V6</option><option value="6">V7</option><option value="7">V8</option></select><button id="rec" type="button">● Record</button><span id="recl">Sing or say a short sound (up to 2.5 s). Each row plays it at a different note.</span></div>
     <label id="ampw2" for="amp2" hidden><span id="ampl2">Chords</span> <select id="amp2"></select></label>
     <label class="knob" for="drive">Drive <b id="drivev">0%</b><input id="drive" type="range" min="0" max="100" value="0"></label>
     <label class="knob" for="phaser">Phaser <b id="phaserv">0%</b><input id="phaser" type="range" min="0" max="100" value="0"></label>
@@ -145,11 +145,17 @@ footer{color:#fff;opacity:.85;font-size:14px;margin-top:14px;text-align:center}
     <button id="sharebtn" aria-expanded="false" aria-controls="share">Share</button>
   </div>
   <section id="share" hidden aria-label="Share">
+    <h2>My songs</h2>
+    <p>Saved on this phone, together with your voice recordings.</p>
+    <div class="line"><input id="sname" placeholder="Song name" maxlength="40" aria-label="Song name" autocomplete="off"><button id="ssave">Save</button></div>
+    <div id="slist"></div>
     <h2>Send this beat to a friend</h2>
     <p>The link holds the whole song: every pattern and the song order, plus tempo, key, sounds and effects.</p>
     <div class="line"><input id="slink" readonly aria-label="Share link"><button id="scopy">Copy</button></div>
+    <p id="svwarn" hidden>Links can’t carry your voice recordings, so a friend hears the talkbox. To send your voice too, save the song above and tap Send.</p>
     <h2>Play a friend’s beat</h2>
     <div class="line"><input id="simp" placeholder="Paste their link or code" aria-label="Friend’s link or code" autocomplete="off"><button id="sload">Load</button></div>
+    <div class="line"><button id="sopen" type="button">Open a song file</button><input id="sfile" type="file" accept=".json,application/json" hidden></div>
     <p id="smsg" aria-live="polite"></p>
   </section>
 </section>
@@ -174,7 +180,7 @@ const AMPS=[
 ];
 const KITS=['Standard','808 drum machine','909 drum machine','Rock kit','Jazz kit (brushes and ride)'],BSND=['Synth bass','808 bass (long sub boom)','Upright (jazz)','Electric (fingers)','Electric (pick, rock)'];
 const KSND=['Soft synth','Electric piano','Organ','Whiny lead (G-funk)','Music box bell','Synth brass','Acid (303-style)','Grand piano','Clav (funk)','Strings'];
-const VOX=['Choir ooh','Choir aah','Talkbox (G-funk)','Hype man (hey! yeah! ho!)','My voice (record it)'],GSTY=['Power chords','Full chords','Single notes'];
+const VOX=['Choir ooh','Choir aah','Talkbox (G-funk)','Hype man (hey! yeah! ho!)','My voice: melody','My voice: chops (8)'],GSTY=['Power chords','Full chords','Single notes'];
 const PICK={drums:{l:'Kit',k:'kit',o:KITS},bass:{l:'Sound',k:'bsnd',o:BSND},keys:{l:'Sound',k:'ksnd',o:KSND},gtr:{l:'Amp',k:'gtone',o:AMPS.map(a=>a.name)},pad:{l:'Sound',k:'vsnd',o:VOX}};
 const PICK2={gtr:{l:'Chords',k:'gsty',o:GSTY}};
 const sc=()=>PENT[S.mode?'maj':'min'],dia=()=>DIA[S.mode?'maj':'min'];
@@ -237,9 +243,9 @@ window.claude?.hot?.snapshot?.(()=>S);
 const A='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-';
 const q62=x=>Math.round(x/100*62),un62=v=>Math.round(v/62*100);
 function encode(){
-  let c='pb7';const b=S.bpm-60;
+  let c='pb8';const b=S.bpm-60;
   c+=A[b/63|0]+A[b%63]+A[S.swing]+A[S.root]+A[S.mode]+A[S.gtone]+A[S.kit]+A[S.bsnd]+A[S.ksnd]+A[S.songOn?1:0]+A[S.gsty]+A[S.vsnd];
-  GROUPS.forEach(g=>FXK.forEach(k=>c+=A[q62(S.fx[g][k])]));
+  GROUPS.forEach(g=>FXK.forEach(k=>{const v=Math.round(S.fx[g][k]);c+=A[v/63|0]+A[v%63]}));
   let m=0;[...TIDS,'drums'].forEach((id,i)=>{if(S.mute[id])m|=1<<i});for(let i=0;i<15;i+=3)c+=A[m>>i&7];
   let np=Math.max(S.cur,...S.song)+1;S.pats.forEach((pt,i)=>{if(!empty(pt))np=Math.max(np,i+1)});
   c+=A[np];
@@ -254,13 +260,13 @@ function decode6(str,ver=6){
     o.bpm=Math.min(180,Math.max(60,60+nx()*63+nx()));o.swing=Math.min(60,nx());o.root=nx();if(o.root>11)return null;
     o.mode=nx()?1:0;o.gtone=Math.min(AMPS.length-1,nx());o.kit=Math.min(KITS.length-1,nx());o.bsnd=Math.min(BSND.length-1,nx());o.ksnd=Math.min(KSND.length-1,nx());o.songOn=!!nx();
     if(ver>=7){o.gsty=Math.min(2,nx());o.vsnd=Math.min(VOX.length-1,nx())}
-    for(const g of GROUPS)for(const k of (ver>=7?FXK:FX))o.fx[g][k]=Math.min(100,un62(nx()));
+    for(const g of GROUPS)for(const k of (ver>=7?FXK:FX))o.fx[g][k]=Math.min(100,ver>=8?nx()*63+nx():un62(nx()));
     let mm=0;for(let i=0;i<15;i+=3)mm|=nx()<<i;[...TIDS,'drums'].forEach((id,i)=>{if(mm>>i&1)o.mute[id]=true});
     const np=nx();if(np<1||np>NPAT)return null;o.pats=[];
     for(let k=0;k<np;k++){const pt=newPat();pt.len=nx()?32:16;
       for(let i=0;i<pt.len;i++){const x=nx(),y=nx();if(x>15||y>15)return null;
         pt.kick[i]=x&1;pt.snare[i]=x>>1&1;pt.hat[i]=x>>2&1;pt.clap[i]=x>>3&1;pt.cow[i]=y&1;pt.ohat[i]=y>>1&1;pt.ltom[i]=y>>2&1;pt.htom[i]=y>>3&1;
-        for(const id of PITCH){const z=nx();if(z>(id==='gtr'?16:id==='pad'?7:8))return null;pt[id][i]=z-1}}
+        for(const id of PITCH){const z=nx();if(z>(id==='gtr'?16:8))return null;pt[id][i]=z-1}}
       if(pt.len===16)TIDS.forEach(id=>{for(let i=16;i<32;i++)pt[id][i]=pt[id][i-16]});
       o.pats.push(pt)}
     const sl=nx();o.song=[];for(let i=0;i<sl;i++){const z=nx();if(z>=np)return null;o.song.push(z)}
@@ -268,7 +274,7 @@ function decode6(str,ver=6){
   return norm(o);
 }
 function decode(str){
-  const m6=/pb([67])([0-9A-Za-z-]+)/.exec(str||'');if(m6)return decode6(m6[2],+m6[1]);
+  const m6=/pb([678])([0-9A-Za-z-]+)/.exec(str||'');if(m6)return decode6(m6[2],+m6[1]);
   const o=decodeOld(str);return o&&norm(o);
 }
 function decodeOld(str){
@@ -311,10 +317,11 @@ const wide=matchMedia('(min-width:620px)');
 function rows(){
   if(S.tab==='drums')return DR.map(id=>({tr:id,label:TR.find(t=>t.id===id).name,v:null}));
   if(S.tab==='gtr'&&S.gsty===1)return [6,5,4,3,2,1,0].map(d=>({tr:'gtr',label:triName(d),v:d}));
+  if(S.tab==='pad'&&S.vsnd===5)return [7,6,5,4,3,2,1,0].map(d=>({tr:'pad',label:(voxRaw[d]?'V':'·')+(d+1),v:d}));
   return [7,6,5,4,3,2,1,0].map(d=>({tr:S.tab,label:NAMES[(S.root+sc()[d])%12]+(S.tab==='gtr'&&S.gsty===0?'5':''),v:d}));
 }
 function on(r,s){const a=P()[r.tr];return r.v===null?!!a[s]:a[s]>=0&&a[s]%8===r.v}
-function showFx(){const f=S.fx[S.tab];FXK.forEach(k=>{$(k).value=f[k];$(k+'v').textContent=f[k]+'%'});$('fxl').textContent=GNAME[S.tab]+' effects';const pk=PICK[S.tab];$('ampw').hidden=!pk;$('recw').hidden=!(S.tab==='pad'&&S.vsnd===4);if(!$('recw').hidden&&!recSt)$('recl').textContent=voxMsg();if(pk){$('ampl').textContent=pk.l;$('amp').innerHTML=pk.o.map((n,i)=>`<option value="${i}">${n}</option>`).join('');$('amp').value=S[pk.k]}
+function showFx(){const f=S.fx[S.tab];FXK.forEach(k=>{$(k).value=f[k];$(k+'v').textContent=f[k]+'%'});$('fxl').textContent=GNAME[S.tab]+' effects';const pk=PICK[S.tab];$('ampw').hidden=!pk;$('recw').hidden=!(S.tab==='pad'&&S.vsnd>=4);$('rslot').hidden=S.vsnd!==5;if(!$('recw').hidden&&!recSt)$('recl').textContent=voxMsg();if(pk){$('ampl').textContent=pk.l;$('amp').innerHTML=pk.o.map((n,i)=>`<option value="${i}">${n}</option>`).join('');$('amp').value=S[pk.k]}
   const p2=PICK2[S.tab];$('ampw2').hidden=!p2;if(p2){$('ampl2').textContent=p2.l;$('amp2').innerHTML=p2.o.map((n,i)=>`<option value="${i}">${n}</option>`).join('');$('amp2').value=S[p2.k]}
   $('metro').setAttribute('aria-pressed',!!S.metro)}
 function render(){
@@ -396,7 +403,6 @@ function audio(){
     master=ac.createGain();master.gain.value=.75;comp.connect(master);master.connect(ac.destination);
     GROUPS.forEach(g=>bus[g]=chain(comp));
     noise=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
-    loadVox();
     applyFx();
   }
   if(ac.state!=='running')ac.resume().catch(()=>{});
@@ -409,11 +415,27 @@ function nz(t,type,f,peak,dec,to){const s=ac.createBufferSource();s.buffer=noise
 const metal=[205.3,304.4,369.6,522.7,540,800];
 let openHat=null,lastKeyF=0,lastVoxF=0;
 // ---- My voice: record a short sound with the mic and play it like a sampler ----
-let myVox=null,myVoxF=0,recSt=null,voxG=null;const VKEY='pocketbeats-voice';
+let recSt=null,voxG=null;const VKEY='pocketbeats-voice',NV=8,voxRaw=Array(NV).fill(null),voxB=[];
 const NOTE=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
-function voxMsg(){let f=myVoxF;if(!myVox){try{const v=JSON.parse(localStorage.getItem(VKEY));if(v&&v.d)f=v.f||0;else f=-1}catch(e){f=-1}}
-  if(f<0)return 'No recording yet: tap Record and sing or say a short sound (up to 2.5 s). Until then this plays the talkbox.';
-  return f?`Recorded a sung note near ${NOTE[Math.round(69+12*Math.log2(f/440))%12]}. It's tuned to your key: each row plays it at a different note. Tap Record to redo it.`:'Recorded. Row 1 plays it as recorded, higher rows play it higher. Tap Record to redo it.'}
+// a tiny IndexedDB store: recordings ("voices", one per slot) and saved songs ("songs", by name)
+let dbp=null;
+function db(){return dbp||(dbp=new Promise((res,rej)=>{const r=indexedDB.open('pocketbeats',1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('voices');d.createObjectStore('songs',{keyPath:'name'})};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))}
+async function dbDo(store,mode,fn){const d=await db();return new Promise((res,rej)=>{const tx=d.transaction(store,mode);let q=fn(tx.objectStore(store));tx.oncomplete=()=>res(q&&q.result);tx.onerror=tx.onabort=()=>rej(tx.error||new Error('storage'))})}
+const pcmB64=a=>{const b=new Uint8Array(a.buffer,a.byteOffset,a.byteLength);let t='';for(let i=0;i<b.length;i+=8192)t+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(t)};
+const b64Pcm=t=>{const s=atob(t),b=new Uint8Array(s.length&~1);for(let i=0;i<b.length;i++)b[i]=s.charCodeAt(i);return new Int16Array(b.buffer)};
+function voxBuf(i){const r=voxRaw[i];if(!r||!ac)return null;if(!voxB[i]||voxB[i].ac!==ac){const b=ac.createBuffer(1,Math.max(1,r.pcm.length),r.sr),d=b.getChannelData(0);for(let j=0;j<r.pcm.length;j++)d[j]=r.pcm[j]/32767;voxB[i]={ac,b}}return voxB[i].b}
+function setVox(i,r){voxRaw[i]=r;voxB[i]=null;dbDo('voices','readwrite',st=>r?st.put(r,i):st.delete(i)).catch(()=>{})}
+async function loadVoices(){
+  try{const old=JSON.parse(localStorage.getItem(VKEY)||'null');   // recording saved by the first version of this feature
+    if(old&&old.d){await dbDo('voices','readwrite',st=>st.put({f:old.f||0,sr:old.sr,pcm:b64Pcm(old.d)},0));localStorage.removeItem(VKEY)}}catch(e){}
+  try{const d=await db();await new Promise((res,rej)=>{const tx=d.transaction('voices'),st=tx.objectStore('voices');for(let i=0;i<NV;i++){const q=st.get(i);q.onsuccess=()=>{voxRaw[i]=q.result||null;voxB[i]=null}}tx.oncomplete=res;tx.onerror=rej})}catch(e){}
+  render()}
+const hasVox=()=>voxRaw.some(Boolean);
+function voxMsg(){
+  if(S.vsnd===5){const got=voxRaw.map((r,i)=>r?'V'+(i+1):'').filter(Boolean);
+    return got.length?`Recorded: ${got.join(', ')}. Each row plays its own recording, as recorded. Pick a slot and tap Record to add or redo one.`:'Pick a slot and tap Record: say "hey!" into V1, "what!" into V2 and so on (up to 2.5 s each). Each row plays its own recording.'}
+  const r=voxRaw[0];if(!r)return 'No recording yet: tap Record and sing or say a short sound (up to 2.5 s). Until then this plays the talkbox.';
+  return r.f?`Recorded a sung note near ${NOTE[Math.round(69+12*Math.log2(r.f/440))%12]} (V1). It's tuned to your key: each row plays it at a different note. Tap Record to redo it.`:'Recorded (V1). Row 1 plays it as recorded, higher rows play it higher. Tap Record to redo it.'}
 function detectPitch(d,sr){const w=Math.round(sr*.04),hop=Math.round(sr*.02);let mx=0;const fr=[];for(let i=0;i+w<d.length;i+=hop){let e=0;for(let j=0;j<w;j++)e+=d[i+j]*d[i+j];fr.push([i,e]);if(e>mx)mx=e}
   const lo=Math.floor(sr/1000),hi=Math.floor(sr/70),ps=[];let n=0;
   fr.forEach(([i,e])=>{if(e<mx*.25)return;n++;let best=0,bk=0;for(let k=lo;k<=hi;k++){let c=0;for(let j=0;j<w;j++)c+=d[i+j]*d[i+j+k]||0;if(c>best){best=c;bk=k}}if(best/e>.6)ps.push(sr/bk)});
@@ -423,21 +445,18 @@ async function prepVox(buf){const sr=22050,len=Math.max(1,Math.ceil(buf.duration
   const th=pk*.1;let a=0,b=d.length-1;while(a<b&&Math.abs(d[a])<th)a++;while(b>a&&Math.abs(d[b])<th*.5)b--;a=Math.max(0,a-Math.round(sr*.01));b=Math.min(d.length,b+Math.round(sr*.05));
   const out=new AudioBuffer({length:Math.max(1,b-a),sampleRate:sr,numberOfChannels:1}),o=out.getChannelData(0),fi=Math.round(sr*.004),fo=Math.round(sr*.03);
   for(let i=0;i<o.length;i++){let v=d[a+i]/pk*.9;if(i<fi)v*=i/fi;if(o.length-i<fo)v*=(o.length-i)/fo;o[i]=v}return out}
-function storeVox(){try{if(!myVox){localStorage.removeItem(VKEY);return}const d=myVox.getChannelData(0),b=new Uint8Array(d.length*2);for(let i=0;i<d.length;i++){const v=Math.round(Math.max(-1,Math.min(1,d[i]))*32767);b[2*i]=v&255;b[2*i+1]=(v>>8)&255}
-  let t='';for(let i=0;i<b.length;i+=8192)t+=String.fromCharCode.apply(null,b.subarray(i,i+8192));localStorage.setItem(VKEY,JSON.stringify({f:myVoxF,sr:myVox.sampleRate,d:btoa(t)}))}catch(e){}}
-function loadVox(){try{const v=JSON.parse(localStorage.getItem(VKEY));if(!v)return;const t=atob(v.d),n=t.length>>1;if(!n)return;const b=ac.createBuffer(1,n,v.sr),d=b.getChannelData(0);
-  for(let i=0;i<n;i++){let x=t.charCodeAt(2*i)|t.charCodeAt(2*i+1)<<8;if(x>32767)x-=65536;d[i]=x/32767}myVox=b;myVoxF=v.f||0}catch(e){}}
 async function recVoice(){
   if(recSt){recSt.stop();return}
-  audio();if(ac.state!=='running')ac.resume();
+  audio();if(ac.state!=='running')ac.resume();const slot=S.vsnd===5?+$('rslot').value:0;
   if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){$('recl').textContent="This browser can't record here. Try the GitHub link in Chrome or Safari.";return}
   let st;try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false}})}catch(e){$('recl').textContent='The microphone is blocked. Allow mic access for this page (or open the GitHub link) and try again.';return}
   const mr=new MediaRecorder(st),ch=[];recSt=mr;mr.ondataavailable=e=>{if(e.data.size)ch.push(e.data)};
   mr.onstop=async()=>{st.getTracks().forEach(x=>x.stop());recSt=null;$('rec').textContent='● Record';$('rec').classList.remove('on');
     try{const raw=await ac.decodeAudioData(await new Blob(ch,{type:mr.mimeType}).arrayBuffer()),b=await prepVox(raw);
       if(!b){$('recl').textContent="That was silent. Check the mic isn't muted and try again.";return}
-      myVox=b;myVoxF=detectPitch(b.getChannelData(0),b.sampleRate);storeVox();$('recl').textContent=voxMsg();
-      if(!playing){const t=ac.currentTime+.05;trig('pad',t,0,0);trig('pad',t+.7,0,2);trig('pad',t+1.4,0,4)}}
+      const d=b.getChannelData(0),pcm=new Int16Array(d.length);for(let i=0;i<d.length;i++)pcm[i]=Math.round(Math.max(-1,Math.min(1,d[i]))*32767);
+      setVox(slot,{f:detectPitch(d,b.sampleRate),sr:b.sampleRate,pcm});render();
+      if(!playing){const t=ac.currentTime+.05;if(S.vsnd===5)trig('pad',t,0,slot);else{trig('pad',t,0,0);trig('pad',t+.7,0,2);trig('pad',t+1.4,0,4)}}}
     catch(e){$('recl').textContent="Couldn't read that recording. Try again."}};
   mr.start();$('rec').textContent='■ Stop';$('rec').classList.add('on');$('recl').textContent='Recording… tap Stop when done.';setTimeout(()=>{if(recSt===mr)mr.stop()},2500)}
 /* plucked string: a stack of harmonics, the higher ones dying away faster (guitar, upright bass, piano) */
@@ -555,7 +574,8 @@ const SYN={
   pad(t,to,d,len){
     // a man's range (around C3), like a real talkbox player or choir tenor; the choir doubles it an octave up, softer
     const m=48+S.root-(S.root>=6?12:0)+sc()[d],f=midi(m),end=t+len;let k=S.vsnd;
-    if(k===4){if(myVox)return SYN.mine(t,to,d,len);k=2}
+    if(k===4){if(voxRaw[0])return SYN.mine(t,to,d,len,0);k=2}
+    if(k===5){if(voxRaw[d])return SYN.mine(t,to,d,len,d,1);if(hasVox())return;k=2}
     if(k===3)return SYN.hey(t,to,f,d);
     const tb=k===2,g=ac.createGain(),src=ac.createGain(),stop=end+.8;
     // human unsteadiness: slow random pitch wander shared by the voices
@@ -575,13 +595,14 @@ const SYN={
     tract(t,src,g,path);
     const pk=tb?.14:k?.2:.46;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(pk,t+(tb?.04:.22));g.gain.setTargetAtTime(0.0001,end,tb?.08:.22);g.connect(to);
   },
-  mine(t,to,d,len){
-    // sung recordings are tuned so row 1 is the key's root (nearest octave); spoken ones play as recorded on row 1
-    let r=Math.pow(2,sc()[d]/12);
-    if(myVoxF){const m0=48+S.root-(S.root>=6?12:0),md=69+12*Math.log2(myVoxF/440),base=m0+12*Math.round((md-m0)/12);r=midi(base+sc()[d])/myVoxF}
+  mine(t,to,d,len,slot,fixed){
+    // melody: sung recordings are tuned so row 1 is the key's root (nearest octave); spoken ones play as recorded on row 1
+    // chops (fixed): each row is its own recording, played as recorded
+    const raw=voxRaw[slot],buf=voxBuf(slot);if(!buf)return;let r=fixed?1:Math.pow(2,sc()[d]/12);
+    if(!fixed&&raw.f){const m0=48+S.root-(S.root>=6?12:0),md=69+12*Math.log2(raw.f/440),base=m0+12*Math.round((md-m0)/12);r=midi(base+sc()[d])/raw.f}
     r=Math.min(4,Math.max(.25,r));
     if(voxG){voxG.gain.cancelScheduledValues(t);voxG.gain.setTargetAtTime(0.0001,t,.015)}
-    const b=ac.createBufferSource(),g=ac.createGain(),dur=myVox.duration/r,end=t+Math.min(len,dur);b.buffer=myVox;b.playbackRate.value=r;
+    const b=ac.createBufferSource(),g=ac.createGain(),dur=buf.duration/r,end=t+Math.min(len,dur);b.buffer=buf;b.playbackRate.value=r;
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.7,t+.005);g.gain.setTargetAtTime(0.0001,end,.06);b.connect(g);g.connect(to);b.start(t);b.stop(Math.min(t+dur,end+.5)+.01);voxG=g;
   },
   hey(t,to,f,d=0){
@@ -652,7 +673,7 @@ function trig(id,t,s,preview,pt=P()){
   if(PITCH.includes(id)){
     if(v<0)return;let len=stepLen()*1.6;
     if(id==='gtr')len=(preview==null?holdLen(pt,'gtr',s,4):2)*stepLen()*.96;
-    if(id==='pad')len=(preview==null?holdLen(pt,'pad',s,S.vsnd===2?8:16):4)*stepLen()*.97;
+    if(id==='pad')len=(preview==null?holdLen(pt,'pad',s,S.vsnd===2?8:16):S.vsnd===5?16:4)*stepLen()*.97;
     if(id==='keys')len=(preview==null?holdLen(pt,'keys',s,S.ksnd===9?16:4):2)*stepLen()*.95;
     if(id==='bass'&&S.bsnd===1){len=(preview==null?holdLen(pt,'bass',s,16):6)*stepLen();SYN.b808(t,to,v,len)}
     else if(id==='bass'&&S.bsnd>1){len=(preview==null?holdLen(pt,'bass',s,4):2)*stepLen()*.95;SYN.bassX(t,to,v,len,S.bsnd)}
@@ -710,14 +731,48 @@ $('sclear').onclick=()=>{snap();S.song=[S.cur];render()};
 /* ---- sharing ---- */
 function load(o,msg){snap();o.tab=S.tab;S=o;render();$('note').hidden=false;$('note').firstChild.textContent=msg}
 function fromHash(){
-  const o=decode(location.hash);if(!o)return;
+  const o=decode(location.hash);if(!o){if(/pb\d/.test(location.hash)){$('note').hidden=false;$('note').firstChild.textContent='This share link couldn’t be read. It may have been cut off: ask your friend to copy the whole link again.'}return}
   load(o,'Loaded a shared beat. Press play!');
   try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
 }
-$('sharebtn').onclick=()=>{const sh=$('share');sh.hidden=!sh.hidden;$('sharebtn').setAttribute('aria-expanded',!sh.hidden);$('smsg').textContent='';render()};
-$('scopy').onclick=async()=>{const i=$('slink');i.value=BASE+'#'+encode();
+$('sharebtn').onclick=()=>{const sh=$('share');sh.hidden=!sh.hidden;if(!sh.hidden)listSongs();$('sharebtn').setAttribute('aria-expanded',!sh.hidden);$('smsg').textContent='';render()};
+$('scopy').onclick=async()=>{const i=$('slink');$('svwarn').hidden=!(S.vsnd>=4&&hasVox());i.value=BASE+'#'+encode();
   try{await navigator.clipboard.writeText(i.value);$('smsg').textContent='Link copied. Paste it in a message to a friend.'}
   catch(e){i.focus();i.select();$('smsg').textContent='Copying was blocked here. The link is selected, so copy it by hand.'}};
+/* ---- saved songs ---- */
+const songVoices=()=>S.vsnd>=4?voxRaw.map(r=>r&&{f:r.f,sr:r.sr,pcm:r.pcm}):null;
+function useSong(rec,msg){const o=decode(rec.code);if(!o){$('smsg').textContent='That song could not be read.';return false}
+  if(rec.voices)rec.voices.forEach((r,i)=>{if(i<NV)setVox(i,r||null)});load(o,msg);return true}
+async function listSongs(){const box=$('slist');let all=[];try{all=await dbDo('songs','readonly',st=>st.getAll())||[]}catch(e){box.textContent='Saving songs isn’t available in this browser.';return}
+  all.sort((a,b)=>b.t-a.t);box.textContent='';if(!all.length){const p=document.createElement('p');p.textContent='No saved songs yet. Name your song and tap Save.';box.append(p);return}
+  all.forEach(rec=>{const row=document.createElement('div');row.className='song';const nm=document.createElement('b');nm.textContent=rec.name;const sm=document.createElement('small');
+    sm.textContent=new Date(rec.t).toLocaleDateString()+(rec.voices&&rec.voices.some(Boolean)?' · with your voice':'');nm.append(sm);row.append(nm);
+    [['Load',()=>{if(useSong(rec,`Loaded “${rec.name}”. Press play!`)){$('sname').value=rec.name;$('smsg').textContent=''}}],
+     ['Send',()=>sendSong(rec)],
+     ['✕',async()=>{if(!confirm(`Delete “${rec.name}”?`))return;await dbDo('songs','readwrite',st=>st.delete(rec.name)).catch(()=>{});listSongs()}]].forEach(([l,fn])=>{const b=document.createElement('button');b.type='button';b.textContent=l;if(l==='✕')b.setAttribute('aria-label','Delete '+rec.name);b.onclick=fn;row.append(b)});
+    box.append(row)})}
+$('ssave').onclick=async()=>{const name=$('sname').value.trim()||'My song';let had=false;
+  try{had=!!await dbDo('songs','readonly',st=>st.get(name));await dbDo('songs','readwrite',st=>st.put({name,code:encode(),voices:songVoices(),t:Date.now()}));
+    $('sname').value=name;$('smsg').textContent=(had?`Updated “${name}”.`:`Saved “${name}”.`)+(S.vsnd>=4&&hasVox()?' Your voice recordings are saved with it.':'')}
+  catch(e){$('smsg').textContent='Couldn’t save. The phone may be out of space: delete an old song and try again.'}
+  listSongs()};
+$('sname').addEventListener('keydown',e=>{if(e.key==='Enter')$('ssave').click()});
+async function sendSong(rec){
+  const data={app:'pocket-beats',v:1,name:rec.name,code:rec.code,voices:(rec.voices||[]).map(r=>r&&{f:r.f,sr:r.sr,d:pcmB64(r.pcm)})};
+  const fname=(rec.name.replace(/[^\w\- ]+/g,'').trim()||'song')+'.pocketbeats.json',file=new File([JSON.stringify(data)],fname,{type:'application/json'});
+  const text=`My Pocket beats song “${rec.name}”. Open ${BASE} then tap Share, then Open a song file.`;
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:rec.name,text});$('smsg').textContent='Sent. Your friend opens Pocket beats, taps Share, then Open a song file.';return}}
+  catch(e){if(e&&e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=fname;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  $('smsg').textContent=`Downloaded ${fname}. Send that file to your friend; they open Pocket beats, tap Share, then Open a song file.`}
+$('sopen').onclick=()=>$('sfile').click();
+$('sfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{const d=JSON.parse(await f.text());if(d.app!=='pocket-beats'||!d.code)throw 0;
+    const voices=(d.voices||[]).slice(0,NV).map(r=>r&&r.d?{f:+r.f||0,sr:Math.min(96000,Math.max(8000,+r.sr||22050)),pcm:b64Pcm(r.d)}:null);
+    const name=String(d.name||'Friend’s song').slice(0,40),rec={name,code:d.code,voices:voices.some(Boolean)?voices:null,t:Date.now()};
+    if(!useSong(rec,`Loaded “${name}”${rec.voices?' with their voice recordings':''}. Press play!`))return;
+    await dbDo('songs','readwrite',st=>st.put(rec)).catch(()=>{});$('sname').value=name;$('smsg').textContent=`Saved “${name}” to My songs.`;listSongs()}
+  catch(err){$('smsg').textContent='That file isn’t a Pocket beats song.'}};
 $('sload').onclick=()=>{const o=decode($('simp').value.trim());
   if(!o){$('smsg').textContent='That doesn’t look like a Pocket beats link or code. Ask your friend to tap Share, then Copy, and send the whole link.';return}
   $('simp').value='';$('smsg').textContent='';load(o,'Loaded your friend’s beat. Press play!')};
@@ -747,6 +802,7 @@ $('swing').oninput=e=>{S.swing=+e.target.value;$('swv').textContent=S.swing+'%';
 $('swing').onchange=render;
 $('key').onchange=e=>{snap();const v=+e.target.value;S.root=v%12;S.mode=v>=12?1:0;render()};
 $('rec').onclick=recVoice;
+loadVoices();
 $('amp').onchange=e=>{const pk=PICK[S.tab];if(!pk)return;snap();S[pk.k]=+e.target.value;render();if(!playing){audio();const t=ac.currentTime+.02;if(S.tab==='drums'){trig('kick',t,0,1);trig('snare',t+.3,0,1);trig('hat',t+.6,0,1);trig('clap',t+.9,0,1);trig('cow',t+1.2,0,1)}
       else if(S.tab==='keys'){lastKeyF=0;trig('keys',t,0,3);trig('keys',t+.35,0,5)}else if(S.tab==='pad'){lastVoxF=0;trig('pad',t,0,3);trig('pad',t+.5,0,5)}else trig(S.tab,t,0,0)}};
 $('amp2').onchange=e=>{const pk=PICK2[S.tab];if(!pk)return;snap();S[pk.k]=+e.target.value;render();if(!playing){audio();trig('gtr',ac.currentTime+.02,0,0)}};
@@ -770,6 +826,8 @@ $('rand').onclick=()=>{
     const fill=R()<.35;pt.htom=mk((i,j)=>fill&&j===pt.len-3?1:0);pt.ltom=mk((i,j)=>fill&&j===pt.len-1?1:0);
   }else if(S.tab==='gtr'){
     const pm=R()<.6;pt.gtr=mk(i=>i===0?(pm?8:0):R()<.55?(pm?8:0):R()<.4?1+Math.floor(R()*4):-1);
+  }else if(S.tab==='pad'&&S.vsnd===5){
+    const got=voxRaw.map((r,i)=>r?i:-1).filter(i=>i>=0);pt.pad=Array(NMAX).fill(-1);if(got.length)for(let b=0;b<NMAX;b+=4)if(R()<.45)pt.pad[b+(R()<.3?2:0)]=pick(got);
   }else if(S.tab==='pad'&&S.vsnd<2){
     pt.pad=Array(NMAX).fill(-1);for(let b=0;b<NMAX;b+=16){pt.pad[b]=b?pick([0,1,2,3,4]):0;pt.pad[b+8]=pick([1,2,3,4,5])}
   }else{

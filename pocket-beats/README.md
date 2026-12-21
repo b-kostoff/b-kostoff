@@ -11,7 +11,8 @@ A simple phone-friendly music maker: a step sequencer with drums, bass, keys, gu
 - Keys: soft synth, electric piano, organ, G-funk lead, music box bell, synth brass, acid, grand piano, clav, strings.
 - Guitar: power chords, full chords or single notes; open or palm-muted; amps Crunch, High gain, Scooped groove metal (Dimebag-style), Clean jazz and Acoustic.
 - Voice: choir ooh, choir aah, a talkbox that sings "wah", "yeah" and "wee", and a hip-hop hype man shouting "hey!", "yeah!", "ho!", "uh!" and "what!" (one word per row).
-- My voice: pick "My voice (record it)" on the Voice tab, tap Record and sing or say a short sound. Each row plays it at a different note, like a sampler. A sung note is tuned to your key. The recording is saved on your phone only, so friends opening your share link hear the talkbox until they record their own.
+- My voice: record your own voice on the Voice tab. "My voice: melody" plays one recording at a different note on each row (a sung note is tuned to your key). "My voice: chops" holds up to 8 recordings, one per row, played as recorded: say "hey!" into V1, "what!" into V2 and so on.
+- My songs: tap Share, name the song and tap Save. Songs are saved on your phone together with your voice recordings. Send turns a saved song into a small file you can text to a friend; they tap Share, then Open a song file, and get your voice too (share links can't carry audio).
 - Everything stays in the key you pick (any major or minor key), so anything you tap fits.
 - Presets by genre: hip-hop, electronic, rock and metal, acoustic and jazz, soul, funk and reggae.
 - Share: the Share button makes a link that holds the whole song; paste a friend's link or code to load theirs.

@@ -130,7 +130,7 @@ footer{color:#fff;opacity:.85;font-size:14px;margin-top:14px;text-align:center}
   <div class="top fx">
     <h2 id="fxl">Drums effects</h2>
     <label id="ampw" for="amp"><span id="ampl">Kit</span> <select id="amp"></select></label>
-    <div id="recw" hidden><select id="rslot" aria-label="Record into"><option value="0">V1</option><option value="1">V2</option><option value="2">V3</option><option value="3">V4</option><option value="4">V5</option><option value="5">V6</option><option value="6">V7</option><option value="7">V8</option></select><button id="rec" type="button">● Record</button><div id="rbar" hidden aria-hidden="true"><i></i></div><span id="recl">Sing or say a short sound (up to 2.5 s). Each row plays it at a different note.</span></div>
+    <div id="recw" hidden><select id="rslot" aria-label="Record into"><option value="0">V1</option><option value="1">V2</option><option value="2">V3</option><option value="3">V4</option><option value="4">V5</option><option value="5">V6</option><option value="6">V7</option><option value="7">V8</option></select><button id="rec" type="button">● Record</button><div id="rbar" aria-hidden="true"><i></i></div><span id="recl">Sing or say a short sound (up to 2.5 s). Each row plays it at a different note.</span></div>
     <label id="ampw2" for="amp2" hidden><span id="ampl2">Chords</span> <select id="amp2"></select></label>
     <label class="knob" for="drive">Drive <b id="drivev">0%</b><input id="drive" type="range" min="0" max="100" value="0"></label>
     <label class="knob" for="phaser">Phaser <b id="phaserv">0%</b><input id="phaser" type="range" min="0" max="100" value="0"></label>
@@ -184,14 +184,14 @@ const AMPS=[
 ];
 const KITS=['Standard','808 drum machine','909 drum machine','Rock kit','Jazz kit (brushes and ride)'],BSND=['Synth bass','808 bass (long sub boom)','Upright (jazz)','Electric (fingers)','Electric (pick, rock)'];
 const KSND=['Soft synth','Electric piano','Organ','Whiny lead (G-funk)','Music box bell','Synth brass','Acid (303-style)','Grand piano','Clav (funk)','Strings'];
-const VOX=['Choir ooh','Choir aah','Talkbox (G-funk)','Hype man (hey! yeah! ho!)','My voice: melody','My voice: chops (8)'],GSTY=['Power chords','Full chords','Single notes'];
+const VOX=['Choir ooh','Choir aah','Talkbox (G-funk)','Hype man (hey! yeah! ho!)','My voice: melody','My voice: chops V1–V8'],GSTY=['Power chords','Full chords','Single notes'];
 const PICK={drums:{l:'Kit',k:'kit',o:KITS},bass:{l:'Sound',k:'bsnd',o:BSND},keys:{l:'Sound',k:'ksnd',o:KSND},gtr:{l:'Amp',k:'gtone',o:AMPS.map(a=>a.name)},pad:{l:'Sound',k:'vsnd',o:VOX}};
 const PICK2={gtr:{l:'Chords',k:'gsty',o:GSTY}};
 const sc=()=>PENT[S.mode?'maj':'min'],dia=()=>DIA[S.mode?'maj':'min'];
 const fx0=()=>({drive:0,phaser:0,echo:0,vol:80});
 const fxAll=(o={})=>Object.fromEntries(GROUPS.map(g=>[g,{...fx0(),...(o[g]||{})}]));
 const TIDS=TR.map(t=>t.id);
-const newPat=()=>Object.fromEntries([['len',16],...TIDS.map(id=>[id,Array(NMAX).fill(DR.includes(id)?0:-1)])]);
+const newPat=()=>Object.fromEntries([['len',16],['vslot',0],...TIDS.map(id=>[id,Array(NMAX).fill(DR.includes(id)?0:-1)])]);
 const empty=pt=>TIDS.every(id=>pt[id].every(x=>DR.includes(id)?!x:x<0));
 const blank=()=>({bpm:96,swing:0,root:9,mode:0,gtone:1,kit:0,bsnd:0,ksnd:0,gsty:0,vsnd:0,metro:false,fx:fxAll(),tab:'drums',mute:{},pats:[newPat()],cur:0,song:[0],songOn:false,gpm:0,page:0});
 const P=()=>S.pats[S.cur];
@@ -218,8 +218,8 @@ const PR=[
 ];
 const PRESETS=Object.fromEntries(PR.map(([,n,o])=>[n,o]));
 function presetPat(p){const o=newPat();TIDS.forEach(id=>{let a=p[id];if(typeof a==='string')a=DR.includes(id)?bits(a):notes(a);if(Array.isArray(a))for(let i=0;i<NMAX;i++)o[id][i]=a[i%a.length]});return o}
-function applyPreset(p){const b=blank();['bpm','swing','root','mode','gtone','kit','bsnd','ksnd','gsty','vsnd'].forEach(k=>S[k]=p[k]??b[k]);S.fx=fxAll(p.fx||{});S.mute={};S.pats[S.cur]=presetPat(p);S.page=0}
-function fixPat(pt){const o=newPat();if(pt.len===32)o.len=32;TIDS.forEach(id=>{const a=pt[id];if(Array.isArray(a)&&a.length)for(let i=0;i<NMAX;i++){const x=a[i%a.length];if(Number.isInteger(x))o[id][i]=x}});return o}
+function applyPreset(p){const b=blank();['bpm','swing','root','mode','gtone','kit','bsnd','ksnd','gsty','vsnd'].forEach(k=>S[k]=k==='vsnd'&&S.vsnd>=4?S.vsnd:p[k]??b[k]);S.fx=fxAll(p.fx||{});S.mute={};S.pats[S.cur]=presetPat(p);S.page=0}
+function fixPat(pt){const o=newPat();if(pt.len===32)o.len=32;o.vslot=Math.min(7,Math.max(0,pt.vslot|0));TIDS.forEach(id=>{const a=pt[id];if(Array.isArray(a)&&a.length)for(let i=0;i<NMAX;i++){const x=a[i%a.length];if(Number.isInteger(x))o[id][i]=x}});return o}
 function norm(v){ // fill in anything an older save, share link or preset leaves out
   const o={...blank(),...structuredClone(v)};
   o.fx=v.fx&&'drive' in v.fx?fxAll(Object.fromEntries(GROUPS.map(g=>[g,v.fx]))):fxAll(v.fx||{});
@@ -253,7 +253,7 @@ function encode(){
   let m=0;[...TIDS,'drums'].forEach((id,i)=>{if(S.mute[id])m|=1<<i});for(let i=0;i<15;i+=3)c+=A[m>>i&7];
   let np=Math.max(S.cur,...S.song)+1;S.pats.forEach((pt,i)=>{if(!empty(pt))np=Math.max(np,i+1)});
   c+=A[np];
-  for(let k=0;k<np;k++){const pt=S.pats[k]||newPat();c+=A[pt.len===32?1:0];
+  for(let k=0;k<np;k++){const pt=S.pats[k]||newPat();c+=A[(pt.len===32?1:0)|(pt.vslot|0)<<1];
     for(let i=0;i<pt.len;i++)c+=A[pt.kick[i]|pt.snare[i]<<1|pt.hat[i]<<2|pt.clap[i]<<3]+A[pt.cow[i]|pt.ohat[i]<<1|pt.ltom[i]<<2|pt.htom[i]<<3]+PITCH.map(id=>A[pt[id][i]+1]).join('')}
   c+=A[S.song.length]+S.song.map(i=>A[i]).join('');
   return c;
@@ -267,7 +267,7 @@ function decode6(str,ver=6){
     for(const g of GROUPS)for(const k of (ver>=7?FXK:FX))o.fx[g][k]=Math.min(100,ver>=8?nx()*63+nx():un62(nx()));
     let mm=0;for(let i=0;i<15;i+=3)mm|=nx()<<i;[...TIDS,'drums'].forEach((id,i)=>{if(mm>>i&1)o.mute[id]=true});
     const np=nx();if(np<1||np>NPAT)return null;o.pats=[];
-    for(let k=0;k<np;k++){const pt=newPat();pt.len=nx()?32:16;
+    for(let k=0;k<np;k++){const pt=newPat(),lc=nx();pt.len=lc&1?32:16;pt.vslot=lc>>1&7;
       for(let i=0;i<pt.len;i++){const x=nx(),y=nx();if(x>15||y>15)return null;
         pt.kick[i]=x&1;pt.snare[i]=x>>1&1;pt.hat[i]=x>>2&1;pt.clap[i]=x>>3&1;pt.cow[i]=y&1;pt.ohat[i]=y>>1&1;pt.ltom[i]=y>>2&1;pt.htom[i]=y>>3&1;
         for(const id of PITCH){const z=nx();if(z>(id==='gtr'?16:8))return null;pt[id][i]=z-1}}
@@ -325,7 +325,7 @@ function rows(){
   return [7,6,5,4,3,2,1,0].map(d=>({tr:S.tab,label:NAMES[(S.root+sc()[d])%12]+(S.tab==='gtr'&&S.gsty===0?'5':''),v:d}));
 }
 function on(r,s){const a=P()[r.tr];return r.v===null?!!a[s]:a[s]>=0&&a[s]%8===r.v}
-function showFx(){const f=S.fx[S.tab];FXK.forEach(k=>{$(k).value=f[k];$(k+'v').textContent=f[k]+'%'});$('fxl').textContent=GNAME[S.tab]+' effects';const pk=PICK[S.tab];$('ampw').hidden=!pk;$('recw').hidden=!(S.tab==='pad'&&S.vsnd>=4);$('rslot').hidden=S.vsnd!==5;if(!$('recw').hidden&&!recSt)$('recl').textContent=voxMsg();if(pk){$('ampl').textContent=pk.l;$('amp').innerHTML=pk.o.map((n,i)=>`<option value="${i}">${n}</option>`).join('');$('amp').value=S[pk.k]}
+function showFx(){const f=S.fx[S.tab];FXK.forEach(k=>{$(k).value=f[k];$(k+'v').textContent=f[k]+'%'});$('fxl').textContent=GNAME[S.tab]+' effects';const pk=PICK[S.tab];$('ampw').hidden=!pk;$('recw').hidden=!(S.tab==='pad'&&S.vsnd>=4);if(S.vsnd===4&&!recSt)$('rslot').value=P().vslot|0;if(!$('recw').hidden&&!recSt)$('recl').textContent=voxMsg();if(pk){$('ampl').textContent=pk.l;$('amp').innerHTML=pk.o.map((n,i)=>`<option value="${i}">${n}</option>`).join('');$('amp').value=S[pk.k]}
   const p2=PICK2[S.tab];$('ampw2').hidden=!p2;if(p2){$('ampl2').textContent=p2.l;$('amp2').innerHTML=p2.o.map((n,i)=>`<option value="${i}">${n}</option>`).join('');$('amp2').value=S[p2.k]}
   $('metro').setAttribute('aria-pressed',!!S.metro)}
 function render(){
@@ -419,7 +419,7 @@ function nz(t,type,f,peak,dec,to){const s=ac.createBufferSource();s.buffer=noise
 const metal=[205.3,304.4,369.6,522.7,540,800];
 let openHat=null,lastKeyF=0,lastVoxF=0;
 // ---- My voice: record a short sound with the mic and play it like a sampler ----
-let recSt=null,voxG=null;const VKEY='pocketbeats-voice',NV=8,RECMAX=6,voxRaw=Array(NV).fill(null),voxB=[];
+let recSt=null,voxG=null,voxSlot=0;const VKEY='pocketbeats-voice',NV=8,RECMAX=6,voxRaw=Array(NV).fill(null),voxB=[];
 const NOTE=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 // a tiny IndexedDB store: recordings ("voices", one per slot) and saved songs ("songs", by name)
 let dbp=null;
@@ -438,8 +438,9 @@ const hasVox=()=>voxRaw.some(Boolean);
 function voxMsg(){
   if(S.vsnd===5){const got=voxRaw.map((r,i)=>r?'V'+(i+1):'').filter(Boolean);
     return got.length?`Recorded: ${got.join(', ')}. Each row plays its own recording, as recorded. Pick a slot and tap Record to add or redo one.`:'Pick a slot and tap Record: say "hey!" into V1, "what!" into V2 and so on (up to 6 s each). Each row plays its own recording.'}
-  const r=voxRaw[0];if(!r)return 'No recording yet: tap Record and sing or say something (up to 6 s). Until then this plays the talkbox.';
-  return r.f?`Recorded a sung note near ${NOTE[Math.round(69+12*Math.log2(r.f/440))%12]} (V1). It's tuned to your key: each row plays it at a different note. Tap Record to redo it.`:'Recorded (V1). Row 1 plays it as recorded, higher rows play it higher. Tap Record to redo it.'}
+  const v=P().vslot|0,V='V'+(v+1),L=LET[S.cur],r=voxRaw[v];
+  if(!r)return hasVox()?`${V} is empty: tap Record to record into it, or pick a recorded slot. Pattern ${L} plays the slot you pick here.`:'No recording yet: tap Record and sing or say something (up to 6 s). Until then this plays the talkbox.';
+  return (r.f?`${V} is a sung note near ${NOTE[Math.round(69+12*Math.log2(r.f/440))%12]}, tuned to your key.`:`${V} plays as recorded on the bottom row, higher on the rows above.`)+` Pattern ${L} plays ${V} on every note. Pick another V to switch recordings or record a new one.`}
 function detectPitch(d,sr){const w=Math.round(sr*.04),hop=Math.round(sr*.02);let mx=0;const fr=[];for(let i=0;i+w<d.length;i+=hop){let e=0;for(let j=0;j<w;j++)e+=d[i+j]*d[i+j];fr.push([i,e]);if(e>mx)mx=e}
   const lo=Math.floor(sr/1000),hi=Math.floor(sr/70),ps=[];let n=0;
   fr.forEach(([i,e])=>{if(e<mx*.25)return;n++;let best=0,bk=0;for(let k=lo;k<=hi;k++){let c=0;for(let j=0;j<w;j++)c+=d[i+j]*d[i+j+k]||0;if(c>best){best=c;bk=k}}if(best/e>.6)ps.push(sr/bk)});
@@ -451,7 +452,7 @@ async function prepVox(buf){const sr=22050,len=Math.max(1,Math.ceil(buf.duration
   for(let i=0;i<o.length;i++){let v=d[a+i]/pk*.9;if(i<fi)v*=i/fi;if(o.length-i<fo)v*=(o.length-i)/fo;o[i]=v}return out}
 async function recVoice(){
   if(recSt){recSt.stop();return}
-  audio();if(ac.state!=='running')ac.resume();const slot=S.vsnd===5?+$('rslot').value:0;
+  audio();if(ac.state!=='running')ac.resume();const slot=+$('rslot').value;
   if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){$('recl').textContent="This browser can't record here. Try the GitHub link in Chrome or Safari.";return}
   let st;try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false}})}catch(e){$('recl').textContent='The microphone is blocked. Allow mic access for this page (or open the GitHub link) and try again.';return}
   const mr=new MediaRecorder(st),ch=[];recSt=mr;mr.ondataavailable=e=>{if(e.data.size)ch.push(e.data)};
@@ -459,12 +460,12 @@ async function recVoice(){
     try{const raw=await ac.decodeAudioData(await new Blob(ch,{type:mr.mimeType}).arrayBuffer()),b=await prepVox(raw);
       if(!b){$('recl').textContent="That was silent. Check the mic isn't muted and try again.";return}
       const d=b.getChannelData(0),pcm=new Int16Array(d.length);for(let i=0;i<d.length;i++)pcm[i]=Math.round(Math.max(-1,Math.min(1,d[i]))*32767);
-      setVox(slot,{f:detectPitch(d,b.sampleRate),sr:b.sampleRate,pcm});render();
+      setVox(slot,{f:detectPitch(d,b.sampleRate),sr:b.sampleRate,pcm});if(S.vsnd===4)P().vslot=slot;render();
       if(!playing){const t=ac.currentTime+.05;if(S.vsnd===5)trig('pad',t,0,slot);else{trig('pad',t,0,0);trig('pad',t+.7,0,2);trig('pad',t+1.4,0,4)}}}
     catch(e){$('recl').textContent="Couldn't read that recording. Try again."}};
   mr.start();$('rec').textContent='■ Stop';$('rec').classList.add('on');
-  const t0=performance.now(),bar=$('rbar'),fill=bar.firstChild;bar.hidden=false;
-  (function tickBar(){if(recSt!==mr){bar.hidden=true;fill.style.width='0';return}const el=Math.min(RECMAX,(performance.now()-t0)/1000);
+  const t0=performance.now(),fill=$('rbar').firstChild;
+  (function tickBar(){if(recSt!==mr){fill.style.width='0';return}const el=Math.min(RECMAX,(performance.now()-t0)/1000);
     fill.style.width=(el/RECMAX*100)+'%';$('recl').textContent=`Recording… ${Math.ceil(RECMAX-el)} s left. Tap Stop when done.`;
     if(el>=RECMAX&&mr.state==='recording')mr.stop();requestAnimationFrame(tickBar)})()}
 /* plucked string: a stack of harmonics, the higher ones dying away faster (guitar, upright bass, piano) */
@@ -582,7 +583,7 @@ const SYN={
   pad(t,to,d,len){
     // a man's range (around C3), like a real talkbox player or choir tenor; the choir doubles it an octave up, softer
     const m=48+S.root-(S.root>=6?12:0)+sc()[d],f=midi(m),end=t+len;let k=S.vsnd;
-    if(k===4){if(voxRaw[0])return SYN.mine(t,to,d,len,0);k=2}
+    if(k===4){if(voxRaw[voxSlot])return SYN.mine(t,to,d,len,voxSlot);if(hasVox())return;k=2}
     if(k===5){if(voxRaw[d])return SYN.mine(t,to,d,len,d,1);if(hasVox())return;k=2}
     if(k===3)return SYN.hey(t,to,f,d);
     const tb=k===2,g=ac.createGain(),src=ac.createGain(),stop=end+.8;
@@ -681,6 +682,7 @@ function trig(id,t,s,preview,pt=P()){
   if(PITCH.includes(id)){
     if(v<0)return;let len=stepLen()*1.6;
     if(id==='gtr')len=(preview==null?holdLen(pt,'gtr',s,4):2)*stepLen()*.96;
+    if(id==='pad'){voxSlot=pt.vslot|0}
     if(id==='pad')len=(preview==null?holdLen(pt,'pad',s,S.vsnd===2?8:16):S.vsnd===5?16:4)*stepLen()*.97;
     if(id==='keys')len=(preview==null?holdLen(pt,'keys',s,S.ksnd===9?16:4):2)*stepLen()*.95;
     if(id==='bass'&&S.bsnd===1){len=(preview==null?holdLen(pt,'bass',s,16):6)*stepLen();SYN.b808(t,to,v,len)}
@@ -850,6 +852,7 @@ $('swing').oninput=e=>{S.swing=+e.target.value;$('swv').textContent=S.swing+'%';
 $('swing').onchange=render;
 $('key').onchange=e=>{snap();const v=+e.target.value;S.root=v%12;S.mode=v>=12?1:0;render()};
 $('rec').onclick=recVoice;
+$('rslot').onchange=e=>{if(S.vsnd!==4)return;snap();P().vslot=+e.target.value;render();if(!playing&&voxRaw[P().vslot]){audio();const t=ac.currentTime+.05;trig('pad',t,0,0)}};
 loadVoices();
 $('amp').onchange=e=>{const pk=PICK[S.tab];if(!pk)return;snap();S[pk.k]=+e.target.value;render();if(!playing){audio();const t=ac.currentTime+.02;if(S.tab==='drums'){trig('kick',t,0,1);trig('snare',t+.3,0,1);trig('hat',t+.6,0,1);trig('clap',t+.9,0,1);trig('cow',t+1.2,0,1)}
       else if(S.tab==='keys'){lastKeyF=0;trig('keys',t,0,3);trig('keys',t+.35,0,5)}else if(S.tab==='pad'){lastVoxF=0;trig('pad',t,0,3);trig('pad',t+.5,0,5)}else trig(S.tab,t,0,0)}};

@@ -63,7 +63,8 @@ button.lab{color:var(--ink)}button.lab.m{opacity:.4;text-decoration:line-through
 .line button{height:44px;border-radius:10px;border:0;background:var(--ink);color:var(--box);padding:0 14px;font-weight:700;flex:none}
 #note{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--snare);color:#15161c;font-weight:700;display:flex;gap:10px;align-items:center;justify-content:space-between}
 #note button{border:0;background:#15161c;color:#fff;border-radius:10px;height:40px;padding:0 12px;font-weight:700}
-#recw{flex:1 1 100%;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--dim)}#rec{height:44px;border:0;border-radius:10px;background:#d92340;color:#fff;font-weight:700;padding:0 14px;flex:none}#rec.on{animation:blink 1s infinite}#rslot{height:44px;border-radius:10px;border:0;background:var(--off);font-weight:700;padding:0 6px;flex:none}@keyframes blink{50%{opacity:.55}}
+#recw{flex:1 1 100%;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--dim)}#rec{height:44px;border:0;border-radius:10px;background:#d92340;color:#fff;font-weight:700;padding:0 14px;flex:none}#rec.on{animation:blink 1s infinite}#recw{flex-wrap:wrap}#rbar{order:9;flex:1 1 100%;height:6px;border-radius:3px;overflow:hidden;background:repeating-linear-gradient(90deg,var(--beat) 0 calc(100%/6 - 2px),var(--dim) calc(100%/6 - 2px) calc(100%/6))}#rbar i{display:block;height:100%;width:0;background:#d92340}
+#rslot{height:44px;border-radius:10px;border:0;background:var(--off);font-weight:700;padding:0 6px;flex:none}@keyframes blink{50%{opacity:.55}}
 #ampw,#ampw2{flex:1 1 100%;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--dim)}#ampw select,#ampw2 select{flex:1;background:var(--off)}
 [hidden]{display:none!important}
 .tt{display:flex;gap:6px;flex:1 1 200px}.tt .sbtn{height:44px;font-size:15px;padding:0 10px}#metro[aria-pressed=true]{background:var(--snare);color:#15161c}
@@ -129,7 +130,7 @@ footer{color:#fff;opacity:.85;font-size:14px;margin-top:14px;text-align:center}
   <div class="top fx">
     <h2 id="fxl">Drums effects</h2>
     <label id="ampw" for="amp"><span id="ampl">Kit</span> <select id="amp"></select></label>
-    <div id="recw" hidden><select id="rslot" aria-label="Record into"><option value="0">V1</option><option value="1">V2</option><option value="2">V3</option><option value="3">V4</option><option value="4">V5</option><option value="5">V6</option><option value="6">V7</option><option value="7">V8</option></select><button id="rec" type="button">● Record</button><span id="recl">Sing or say a short sound (up to 2.5 s). Each row plays it at a different note.</span></div>
+    <div id="recw" hidden><select id="rslot" aria-label="Record into"><option value="0">V1</option><option value="1">V2</option><option value="2">V3</option><option value="3">V4</option><option value="4">V5</option><option value="5">V6</option><option value="6">V7</option><option value="7">V8</option></select><button id="rec" type="button">● Record</button><div id="rbar" hidden aria-hidden="true"><i></i></div><span id="recl">Sing or say a short sound (up to 2.5 s). Each row plays it at a different note.</span></div>
     <label id="ampw2" for="amp2" hidden><span id="ampl2">Chords</span> <select id="amp2"></select></label>
     <label class="knob" for="drive">Drive <b id="drivev">0%</b><input id="drive" type="range" min="0" max="100" value="0"></label>
     <label class="knob" for="phaser">Phaser <b id="phaserv">0%</b><input id="phaser" type="range" min="0" max="100" value="0"></label>
@@ -415,7 +416,7 @@ function nz(t,type,f,peak,dec,to){const s=ac.createBufferSource();s.buffer=noise
 const metal=[205.3,304.4,369.6,522.7,540,800];
 let openHat=null,lastKeyF=0,lastVoxF=0;
 // ---- My voice: record a short sound with the mic and play it like a sampler ----
-let recSt=null,voxG=null;const VKEY='pocketbeats-voice',NV=8,voxRaw=Array(NV).fill(null),voxB=[];
+let recSt=null,voxG=null;const VKEY='pocketbeats-voice',NV=8,RECMAX=6,voxRaw=Array(NV).fill(null),voxB=[];
 const NOTE=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 // a tiny IndexedDB store: recordings ("voices", one per slot) and saved songs ("songs", by name)
 let dbp=null;
@@ -433,8 +434,8 @@ async function loadVoices(){
 const hasVox=()=>voxRaw.some(Boolean);
 function voxMsg(){
   if(S.vsnd===5){const got=voxRaw.map((r,i)=>r?'V'+(i+1):'').filter(Boolean);
-    return got.length?`Recorded: ${got.join(', ')}. Each row plays its own recording, as recorded. Pick a slot and tap Record to add or redo one.`:'Pick a slot and tap Record: say "hey!" into V1, "what!" into V2 and so on (up to 2.5 s each). Each row plays its own recording.'}
-  const r=voxRaw[0];if(!r)return 'No recording yet: tap Record and sing or say a short sound (up to 2.5 s). Until then this plays the talkbox.';
+    return got.length?`Recorded: ${got.join(', ')}. Each row plays its own recording, as recorded. Pick a slot and tap Record to add or redo one.`:'Pick a slot and tap Record: say "hey!" into V1, "what!" into V2 and so on (up to 6 s each). Each row plays its own recording.'}
+  const r=voxRaw[0];if(!r)return 'No recording yet: tap Record and sing or say something (up to 6 s). Until then this plays the talkbox.';
   return r.f?`Recorded a sung note near ${NOTE[Math.round(69+12*Math.log2(r.f/440))%12]} (V1). It's tuned to your key: each row plays it at a different note. Tap Record to redo it.`:'Recorded (V1). Row 1 plays it as recorded, higher rows play it higher. Tap Record to redo it.'}
 function detectPitch(d,sr){const w=Math.round(sr*.04),hop=Math.round(sr*.02);let mx=0;const fr=[];for(let i=0;i+w<d.length;i+=hop){let e=0;for(let j=0;j<w;j++)e+=d[i+j]*d[i+j];fr.push([i,e]);if(e>mx)mx=e}
   const lo=Math.floor(sr/1000),hi=Math.floor(sr/70),ps=[];let n=0;
@@ -458,7 +459,11 @@ async function recVoice(){
       setVox(slot,{f:detectPitch(d,b.sampleRate),sr:b.sampleRate,pcm});render();
       if(!playing){const t=ac.currentTime+.05;if(S.vsnd===5)trig('pad',t,0,slot);else{trig('pad',t,0,0);trig('pad',t+.7,0,2);trig('pad',t+1.4,0,4)}}}
     catch(e){$('recl').textContent="Couldn't read that recording. Try again."}};
-  mr.start();$('rec').textContent='■ Stop';$('rec').classList.add('on');$('recl').textContent='Recording… tap Stop when done.';setTimeout(()=>{if(recSt===mr)mr.stop()},2500)}
+  mr.start();$('rec').textContent='■ Stop';$('rec').classList.add('on');
+  const t0=performance.now(),bar=$('rbar'),fill=bar.firstChild;bar.hidden=false;
+  (function tickBar(){if(recSt!==mr){bar.hidden=true;fill.style.width='0';return}const el=Math.min(RECMAX,(performance.now()-t0)/1000);
+    fill.style.width=(el/RECMAX*100)+'%';$('recl').textContent=`Recording… ${Math.ceil(RECMAX-el)} s left. Tap Stop when done.`;
+    if(el>=RECMAX&&mr.state==='recording')mr.stop();requestAnimationFrame(tickBar)})()}
 /* plucked string: a stack of harmonics, the higher ones dying away faster (guitar, upright bass, piano) */
 function pluck(t,to,f,dur,o){
   const g=ac.createGain();g.gain.setValueAtTime(1,t);g.gain.setTargetAtTime(0.0001,t+dur,.03);g.connect(to);
@@ -602,7 +607,7 @@ const SYN={
     if(!fixed&&raw.f){const m0=48+S.root-(S.root>=6?12:0),md=69+12*Math.log2(raw.f/440),base=m0+12*Math.round((md-m0)/12);r=midi(base+sc()[d])/raw.f}
     r=Math.min(4,Math.max(.25,r));
     if(voxG){voxG.gain.cancelScheduledValues(t);voxG.gain.setTargetAtTime(0.0001,t,.015)}
-    const b=ac.createBufferSource(),g=ac.createGain(),dur=buf.duration/r,end=t+Math.min(len,dur);b.buffer=buf;b.playbackRate.value=r;
+    const b=ac.createBufferSource(),g=ac.createGain(),dur=buf.duration/r,end=t+dur;b.buffer=buf;b.playbackRate.value=r;
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.7,t+.005);g.gain.setTargetAtTime(0.0001,end,.06);b.connect(g);g.connect(to);b.start(t);b.stop(Math.min(t+dur,end+.5)+.01);voxG=g;
   },
   hey(t,to,f,d=0){
@@ -715,7 +720,7 @@ function toggle(){
   $('play').setAttribute('aria-label',playing?'Stop':'Play');
   $('pi').setAttribute('d',playing?'M6 6h12v12H6z':'M7 4l13 8-13 8z');
   if(playing){step=0;si=0;pp=S.songOn?S.song[0]:S.cur;next=ac.currentTime+.06;q.length=0;tick();timer=setInterval(tick,25);requestAnimationFrame(draw)}
-  else{clearInterval(timer);playPat=null;playSi=-1;mark(-1)}
+  else{clearInterval(timer);playPat=null;playSi=-1;mark(-1);if(voxG){voxG.gain.cancelScheduledValues(ac.currentTime);voxG.gain.setTargetAtTime(0.0001,ac.currentTime,.03);voxG=null}}
 }
 function nextEmpty(){for(let i=S.cur+1;i<NPAT;i++)if(!S.pats[i]||empty(S.pats[i]))return i;for(let i=0;i<S.cur;i++)if(!S.pats[i]||empty(S.pats[i]))return i;return -1}
 const need=i=>{while(S.pats.length<=i)S.pats.push(newPat())};

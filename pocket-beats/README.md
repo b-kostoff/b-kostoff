@@ -6,7 +6,7 @@ A simple phone-friendly music maker: a step sequencer with drums, bass, keys, gu
 - Patterns A to H, each 4 or 8 beats long. Copy to new duplicates the current pattern into an empty slot for variations.
 - Song mode chains patterns in any order (up to 32 blocks) and the screen follows along while it plays.
 - Every instrument has its own drive, phaser, echo and volume.
-- Drum kits: Standard, 808, 909, Rock, Jazz (brushes and ride). Rows: kick, snare, clap, hat, open hat, low and high toms, cowbell. Tap a drum's name to mute it.
+- Drum kits: Standard, 808, 909, Rock, Jazz (brushes and ride). Rows: kick, snare, clap, hat, open hat, low and high tom, cowbell. Tap "More percussion" for crash, rim, conga and tambourine (they show by themselves when a pattern uses them). The Standard, 808 and 909 kits use drum-machine versions of the cowbell, crash, rim and conga; the Rock and Jazz kits use acoustic ones.
 - Bass: synth, 808, upright (jazz), electric fingers, electric pick.
 - Keys: soft synth, electric piano, organ, G-funk lead, music box bell, synth brass, acid, grand piano, clav, strings.
 - Guitar: power chords, full chords or single notes; open or palm-muted; amps Crunch, High gain, Scooped groove metal (Dimebag-style), Clean jazz and Acoustic.
